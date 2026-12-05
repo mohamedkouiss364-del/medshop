@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="meta.checkout.title">Finaliser la commande — MEDSHOP</title>
+<meta name="description" data-i18n-content="meta.checkout.desc" content="Commandez en 1 minute. Livraison offerte partout au Maroc.">
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MEDSHOP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .cod-note{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line-strong);background:rgba(60,123,255,.08);padding:13px 14px;margin:1.2rem 0 .4rem}
+  .cod-note .ico{font-size:1.2rem;line-height:1}
+  .cod-note b{display:block;font-size:.82rem;font-weight:500;margin-bottom:3px}
+  .cod-note span{display:block;color:var(--muted);font-size:.72rem;line-height:1.6}
+  .co-submit{width:100%;margin-top:1.2rem}
+  .co-sending{opacity:.7;pointer-events:none}
+</style>
+<script src="assets/js/i18n.js?v=13"></script>
+<script src="assets/js/stats.js?v=13"></script>
+</head>
+<body data-page="checkout" data-nav="shop">
+
+<div id="site-header"></div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs">
+        <a href="cart.html" data-i18n="cart.crumb">Panier</a><i>/</i><span data-i18n="co.crumb">Commande</span>
+      </div>
+      <h1 data-i18n="co.title">Finaliser la commande</h1>
+      <p data-i18n="co.sub"></p>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap" id="checkout-root">
+      <div class="cart-layout">
+        <form id="checkout" novalidate>
+          <div data-pane="1">
+            <h2 class="kicker" style="margin-bottom:1.4rem" data-i18n="co.address">Adresse de livraison</h2>
+            <div class="field two">
+              <div><label for="co-first" data-i18n="co.first">Prénom *</label><input id="co-first" name="first" required autocomplete="given-name"></div>
+              <div><label for="co-last" data-i18n="co.last">Nom *</label><input id="co-last" name="last" required autocomplete="family-name"></div>
+            </div>
+            <div class="field two">
+              <div><label for="co-phone" data-i18n="co.phone">Téléphone *</label><input id="co-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
+              <div><label for="co-email" data-i18n="co.emailOpt">E-mail (optionnel)</label><input id="co-email" name="email" type="email" autocomplete="email"></div>
+            </div>
+            <div class="field"><label for="co-address" data-i18n="co.addressLbl">Adresse *</label><input id="co-address" name="address" required autocomplete="street-address" placeholder="N°, rue, quartier"></div>
+            <div class="field"><label for="co-address2" data-i18n="co.address2">Complément d'adresse (optionnel)</label><input id="co-address2" name="address2" autocomplete="address-line2"></div>
+            <div class="field"><label for="co-notes" data-i18n="co.notes">Notes (optionnel)</label><textarea id="co-notes" name="notes" rows="2" data-i18n-ph="co.notesPh" placeholder="Ex. : appelez-moi après 18h"></textarea></div>
+            <div class="field"><label data-i18n="co.city">Ville *</label>
+              <div data-city-slot></div></div>
+            <input type="hidden" name="pay" value="">
+            <div class="cod-note">
+              <span class="ico" aria-hidden="true">📞</span>
+              <div>
+                <b data-i18n="co.confirmNote">Nous vous appelons pour confirmer</b>
+                <span data-i18n="co.confirmSub">Aucun paiement maintenant. Livraison offerte partout au Maroc.</span>
+              </div>
+            </div>
+            <p id="co-error" hidden style="margin:1rem 0 0;border:1px solid rgba(201,139,139,.5);background:rgba(201,139,139,.1);color:#f0c9c9;padding:12px 14px;font-size:.76rem;line-height:1.7"></p>
+            <div class="co-sending" id="co-actions">
+              <button type="submit" class="btn btn-solid co-submit" data-i18n="co.confirm">Confirmer la commande</button>
+              <a class="btn co-submit" href="cart.html" style="text-align:center;display:block" data-i18n="co.backCart">Retour au panier</a>
+            </div>
+          </div>
+        </form>
+
+        <aside class="panel">
+          <h3 data-i18n="co.orderTitle">Votre commande</h3>
+          <div class="sum" id="co-lines"></div>
+          <div class="sum" style="margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem">
+            <div class="sum-row"><span data-i18n="common.subtotal">Sous-total</span><span id="co-sub">—</span></div>
+            <div class="sum-row"><span data-i18n="common.shipping">Livraison</span><span id="co-ship">—</span></div>
+            <div class="sum-row total"><span data-i18n="common.total">Total</span><span id="co-total">—</span></div>
+          </div>
+          <p class="muted" style="font-size:.68rem;margin-top:1rem" data-i18n="co.note"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=13"></script>
+<script src="assets/js/db.js?v=13"></script>
+<script src="assets/js/core.js?v=13"></script>
+<script src="assets/js/notify.js?v=13"></script>
+<script src="assets/js/pages.js?v=13"></script>
+<script src="assets/js/track.js?v=13"></script>
+</body>
+</html>

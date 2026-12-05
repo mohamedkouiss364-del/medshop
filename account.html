@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="meta.account.title">Mon compte — MEDSHOP</title>
+<meta name="description" data-i18n-content="meta.account.desc" content="Connexion, commandes et informations personnelles.">
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MEDSHOP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js?v=13"></script>
+<script src="assets/js/stats.js?v=13"></script>
+</head>
+<body data-page="account" data-nav="shop">
+
+<div id="site-header"></div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs">
+        <a href="index.html" data-i18n="pd.home">Accueil</a><i>/</i><span data-i18n="acc.crumb">Mon compte</span>
+      </div>
+      <h1 data-i18n="acc.title">Mon compte</h1>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="tabs">
+        <button class="tab on" data-tab="login" data-i18n="acc.tabLogin">Connexion</button>
+        <button class="tab" data-tab="register" data-i18n="acc.tabRegister">Créer un compte</button>
+        <button class="tab" data-tab="orders" data-i18n="acc.tabOrders">Mes commandes</button>
+      </div>
+      <div id="acc-root"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=13"></script>
+<script src="assets/js/core.js?v=13"></script>
+<script src="assets/js/pages.js?v=13"></script>
+<script src="assets/js/track.js?v=13"></script>
+</body>
+</html>

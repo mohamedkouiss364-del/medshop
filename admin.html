@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEDSHOP — لوحة التحكم</title>
+<meta name="theme-color" content="#071B3A">
+<meta name="robots" content="noindex, nofollow">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MEDSHOP Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest-admin.webmanifest">
+<link rel="apple-touch-icon" href="assets/brand/admin-apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/admin-apple-touch-icon.png">
+<link rel="mask-icon" href="assets/brand/mark.svg" color="#050505">
+<link rel="icon" href="assets/brand/admin-192.png" type="image/png">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-16-pro-max.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-16-pro.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-15-pro-max.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-15-pro.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-14-plus.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-14.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-11-pro-max.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-11-pro.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-11.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-8-plus.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-se.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="assets/brand/splash/ipad-pro.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 90% at 50% 0%,#0B2345 0%,#071B3A 38%,#050505 100%);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+  button,a,input,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .adm{max-width:980px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(56px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+  .ios-sheet{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px 12px calc(16px + env(safe-area-inset-bottom))}
+  .ios-sheet-card{width:100%;max-width:430px;border:1px solid var(--line-strong);background:linear-gradient(165deg,#0B2345,#050505 70%);padding:24px 22px 20px;position:relative;box-shadow:0 -20px 60px rgba(0,0,0,.55)}
+  .ios-sheet-x{position:absolute;top:10px;inset-inline-end:12px;border:0;background:transparent;color:var(--muted);font-size:1.6rem;line-height:1;padding:4px 8px;cursor:pointer}
+  .ios-share{width:48px;height:48px;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:#fff}
+  .ios-sheet h2{font-family:var(--serif);font-size:1.55rem;font-weight:400;margin:0 0 6px}
+  .ios-sheet p{color:var(--muted);font-size:.76rem;line-height:1.8;margin:0 0 14px}
+  .ios-steps{list-style:none;counter-reset:s;margin:0 0 18px;padding:0}
+  .ios-steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:.8rem;line-height:1.65;color:#fff;padding:9px 0;border-bottom:1px solid var(--line)}
+  .ios-steps li:last-child{border-bottom:0}
+  .ios-steps li::before{content:counter(s);flex:0 0 24px;height:24px;border:1px solid var(--line-strong);color:var(--silver);font-size:.66rem;display:flex;align-items:center;justify-content:center}
+  .ios-sheet-ok{width:100%;background:#fff;color:#050505;border:0;padding:14px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+  .adm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+  .adm-brand{display:flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.38em;text-transform:uppercase}
+  .adm-brand span{font-weight:500}
+  .adm-brand span i{font-style:normal;color:#3C7BFF}
+  .adm-title{font-family:var(--serif);font-size:clamp(2rem,7vw,3.4rem);font-weight:400;line-height:1.05;margin:8px 0 6px}
+  .adm-sub{color:var(--muted);font-size:.82rem;margin:0}
+  .adm-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .adm-actions button,.adm-actions a{border:1px solid var(--line-strong);padding:10px 16px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;transition:.3s var(--ease);background:transparent;color:#fff;cursor:pointer;text-decoration:none}
+  .adm-actions button:hover,.adm-actions a:hover{border-color:var(--silver);background:rgba(255,255,255,.04)}
+  .lang-switch{display:inline-flex;border:1px solid var(--line-strong)}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);padding:9px 10px;font-size:.6rem;letter-spacing:.12em;cursor:pointer;min-width:36px}
+  .lang-switch button.on{background:#fff;color:#050505}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{border:1px solid var(--line);padding:20px 18px;background:linear-gradient(160deg,rgba(11,35,69,.55),rgba(5,5,5,.18));position:relative;overflow:hidden}
+  .stat:first-child{grid-column:1 / -1;background:linear-gradient(150deg,rgba(60,123,255,.18),rgba(11,35,69,.5))}
+  .stat .lbl{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-2);display:flex;align-items:center;gap:8px}
+  .stat .lbl b{font-size:.8rem;letter-spacing:0;color:var(--silver)}
+  .stat .num{font-family:var(--serif);font-size:clamp(2.6rem,12vw,4.4rem);line-height:1;margin-top:12px;color:#fff;font-weight:500}
+  .stat:first-child .num{font-size:clamp(3.4rem,16vw,6rem)}
+  .stat .foot{font-size:.62rem;color:var(--muted);margin-top:10px;letter-spacing:.08em}
+  .today-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 12px}
+  .today-head h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0}
+  .today-head a{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
+  .today .stat{padding:16px}
+  .today .stat:first-child{grid-column:auto;background:linear-gradient(160deg,rgba(11,35,69,.55),rgba(5,5,5,.18))}
+  .today .num{font-size:clamp(1.8rem,8vw,2.6rem)}
+  .status{margin-top:24px;font-size:.66rem;color:var(--muted);letter-spacing:.06em}
+  .status b{color:var(--silver);font-weight:400}
+  .lock{max-width:360px;margin:10vh auto 0;border:1px solid var(--line);padding:28px 24px;background:linear-gradient(160deg,rgba(11,35,69,.6),rgba(5,5,5,.2))}
+  .lock-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .lock h2{font-family:var(--serif);font-size:2rem;font-weight:400;margin:0 0 8px}
+  .lock p{color:var(--muted);font-size:.78rem;margin:0 0 18px}
+  .lock input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;padding:14px 16px;font-size:1.1rem;letter-spacing:.4em;text-align:center}
+  .lock button[type=submit]{width:100%;margin-top:10px;background:#fff;color:#050505;padding:13px;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;border:0;cursor:pointer}
+  .lock .err{color:#d99a9a;font-size:.7rem;margin-top:10px;min-height:1em}
+  .new-alert{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid rgba(60,123,255,.55);background:rgba(60,123,255,.14);padding:12px 14px;margin:0 0 20px;font-size:.78rem}
+  .new-alert b{color:#fff;font-weight:500}
+  .new-alert button{margin-inline-start:auto;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:7px 12px;font-size:.62rem;letter-spacing:.08em;cursor:pointer}
+  .new-alert .x{border:0;font-size:1.1rem;line-height:1;padding:2px 6px;margin-inline-start:0;color:var(--muted)}
+  .mini-btn{border:1px solid var(--line-strong);background:transparent;color:#fff;padding:8px 12px;font-size:.6rem;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+  .mini-btn:hover{border-color:var(--silver);background:rgba(255,255,255,.05)}
+  .v-card{border:1px solid var(--line);background:linear-gradient(160deg,rgba(11,35,69,.38),rgba(5,5,5,.12));padding:14px;margin-bottom:10px}
+  .v-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .v-id{font-size:.68rem;letter-spacing:.14em;color:var(--silver)}
+  .v-now{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:#bfe6cf;border:1px solid rgba(88,196,134,.4);padding:4px 7px}
+  .v-main{font-size:.82rem;color:#fff;margin:2px 0 4px;overflow-wrap:anywhere}
+  .v-meta{font-size:.7rem;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
+  .v-page{font-size:.64rem;color:var(--silver);margin-top:4px;overflow-wrap:anywhere}
+  .notify-box{border:1px solid var(--line);background:linear-gradient(160deg,rgba(11,35,69,.46),rgba(5,5,5,.14));padding:16px}
+  .notify-box p{margin:0 0 12px;color:var(--muted);font-size:.76rem;line-height:1.8}
+  .notif-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .notif-state{font-size:.7rem;color:var(--silver)}
+  .topic-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .topic-row code{background:rgba(255,255,255,.05);border:1px solid var(--line);padding:9px 11px;font-size:.7rem;color:#fff;overflow-wrap:anywhere;max-width:100%}
+  .topic-row a{color:var(--silver);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line);text-decoration:none;padding-bottom:2px}
+
+  /* orders + requests */
+  .adm-sec{margin-top:38px}
+  .adm-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .adm-sec-head h2{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.2rem);font-weight:400;margin:0}
+  .adm-sec-head p{margin:4px 0 0;color:var(--muted);font-size:.7rem}
+  .count-pill{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:7px 11px;color:var(--silver);white-space:nowrap}
+  .empty{border:1px dashed var(--line);padding:22px 18px;color:var(--muted);font-size:.78rem;text-align:center}
+  .order{border:1px solid var(--line);background:linear-gradient(160deg,rgba(11,35,69,.46),rgba(5,5,5,.14));padding:16px;margin-bottom:12px}
+  .order.is-new{border-color:rgba(60,123,255,.55);box-shadow:0 0 0 1px rgba(60,123,255,.18) inset}
+  .order-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .order-no{font-size:.82rem;letter-spacing:.12em;color:#fff;font-weight:500}
+  .order-date{display:block;margin-top:4px;font-size:.64rem;color:var(--muted);letter-spacing:.04em}
+  .badge{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line-strong);white-space:nowrap}
+  .badge.new{background:rgba(60,123,255,.16);border-color:rgba(60,123,255,.5);color:#cfe0ff}
+  .badge.preparing{background:rgba(255,196,84,.12);border-color:rgba(255,196,84,.45);color:#ffe2a8}
+  .badge.shipped{background:rgba(146,112,255,.14);border-color:rgba(146,112,255,.45);color:#ddd0ff}
+  .badge.delivered{background:rgba(88,196,134,.12);border-color:rgba(88,196,134,.45);color:#c9f4dd}
+  .badge.cancelled{background:rgba(201,139,139,.12);border-color:rgba(201,139,139,.45);color:#f0c9c9}
+  .cust{font-size:1.12rem;font-weight:400;margin:2px 0 4px;overflow-wrap:anywhere}
+  .contact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.74rem;margin:10px 0}
+  .contact .act{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);padding:9px 13px;color:#fff;text-decoration:none;font-size:.68rem;letter-spacing:.06em;background:rgba(255,255,255,.03)}
+  .contact .act.wa{border-color:rgba(88,196,134,.5);color:#d7f7e5;background:rgba(88,196,134,.08)}
+  .contact .num{color:var(--silver);letter-spacing:.06em;margin-inline-end:2px}
+  .addr{display:grid;gap:5px;font-size:.76rem;color:var(--muted);margin:8px 0;line-height:1.6}
+  .addr b{display:inline-block;min-width:64px;color:var(--silver);font-weight:400;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase}
+  .items{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+  .items li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:.75rem;border-bottom:1px dotted rgba(192,192,192,.13)}
+  .items li:last-child{border-bottom:0}
+  .items .it-name{overflow-wrap:anywhere}
+  .items small{display:block;color:var(--muted);font-size:.62rem;margin-top:2px}
+  .items .it-price{white-space:nowrap;color:var(--silver)}
+  .order-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .order-total{font-family:var(--serif);font-size:1.5rem;color:#fff}
+  .order-total small{font-family:var(--sans);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+  .status-sel{background:rgba(255,255,255,.05);color:#fff;border:1px solid var(--line-strong);padding:9px 10px;font-size:.68rem;max-width:100%}
+  .status-sel option{background:#071B3A;color:#fff}
+  .req-text{font-size:.76rem;line-height:1.75;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+  .order-notes{border:1px solid rgba(60,123,255,.4);background:rgba(60,123,255,.1);padding:10px 12px;margin:0 0 10px;font-size:.76rem;line-height:1.7;color:#e4ecff;white-space:pre-wrap;overflow-wrap:anywhere}
+  .order-notes b{display:inline-block;font-weight:400;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:#9fc0ff;margin-inline-end:6px}
+  .req-info{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .req-chip{font-size:.6rem;letter-spacing:.08em;padding:5px 8px;border:1px solid var(--line);color:var(--silver);max-width:100%;overflow-wrap:anywhere}
+  [hidden]{display:none !important}
+  @media(min-width:720px){
+    .cards{grid-template-columns:repeat(4,1fr)}
+    .stat:first-child{grid-column:span 2}
+    .today{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:420px){
+    .adm{padding-left:12px;padding-right:12px}
+    .order{padding:13px}
+    .contact{gap:8px}
+    .order-foot{align-items:flex-start}
+    .status-sel{width:100%}
+    .addr b{min-width:56px}
+  }
+</style>
+<script src="assets/js/stats.js?v=13"></script>
+<script src="assets/js/db.js?v=13"></script>
+<script src="assets/js/notify.js?v=13"></script>
+</head>
+<body>
+
+<div class="adm">
+  <div id="lock-view">
+    <div class="lock">
+      <div class="lock-top">
+        <div class="adm-brand">
+          <img src="assets/brand/mark.svg" alt="" width="26" height="26">
+          <span>MED<i>SHOP</i></span>
+        </div>
+        <div class="lang-switch" data-lang-switch>
+          <button type="button" data-lang="ar">AR</button>
+          <button type="button" data-lang="fr">FR</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+      <h2 data-t="lockTitle">لوحة التحكم</h2>
+      <p data-t="lockText">أدخل رمز الدخول لمشاهدة الطلبات.</p>
+      <form id="pin-form">
+        <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" data-t-ph="pinPh" aria-label="رمز الدخول">
+        <button type="submit" data-t="enter">دخول</button>
+      </form>
+      <div class="err" id="pin-err"></div>
+    </div>
+  </div>
+
+  <div id="dash-view" hidden>
+    <div class="adm-head">
+      <div>
+        <div class="adm-brand">
+          <img src="assets/brand/mark.svg" alt="" width="24" height="24">
+          <span>MED<i>SHOP</i></span>
+        </div>
+        <h1 class="adm-title" data-t="title">لوحة التحكم</h1>
+        <p class="adm-sub" data-t="sub">الطلبات والإشعارات مباشرة — من الهاتف.</p>
+      </div>
+      <div class="adm-actions">
+        <div class="lang-switch" data-lang-switch>
+          <button type="button" data-lang="ar">AR</button>
+          <button type="button" data-lang="fr">FR</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" id="install-app" hidden data-t="install">تثبيت التطبيق</button>
+        <button type="button" id="refresh" data-t="refresh">تحديث</button>
+        <a href="index.html" data-t="store">الموقع</a>
+      </div>
+    </div>
+
+    <div class="new-alert" id="new-alert" hidden>
+      <span>🔔 <b id="alert-text">وصل طلب جديد</b></span>
+      <button type="button" data-see-orders data-t="see">شوف الطلب</button>
+      <button type="button" class="x" data-dismiss-alert aria-label="×">×</button>
+    </div>
+
+    <div class="cards">
+      <div class="stat">
+        <div class="lbl"><b>👁</b> <span data-t="visits">الزيارات</span></div>
+        <div class="num" id="s-visits">—</div>
+        <div class="foot" data-t="visitsFoot">زائر فريد تقريبًا (جهاز واحد في اليوم)</div>
+      </div>
+      <div class="stat">
+        <div class="lbl"><b>📄</b> <span data-t="pages">الصفحات</span></div>
+        <div class="num" id="s-pageviews">—</div>
+        <div class="foot" data-t="pagesFoot">كل صفحة تم فتحها</div>
+      </div>
+      <div class="stat">
+        <div class="lbl"><b>🛍</b> <span data-t="ordersLabel">الطلبات</span></div>
+        <div class="num" id="s-orders">—</div>
+        <div class="foot" data-t="ordersFoot">طلبات مكتملة</div>
+      </div>
+      <div class="stat">
+        <div class="lbl"><b>✉</b> <span data-t="requestsLabel">الطلبات الخاصة</span></div>
+        <div class="num" id="s-requests">—</div>
+        <div class="foot" data-t="requestsFoot">طلبات منتج مرسلة</div>
+      </div>
+      <div class="stat">
+        <div class="lbl"><b>★</b> <span data-t="reviewsLabel">الآراء</span></div>
+        <div class="num" id="s-reviews">—</div>
+        <div class="foot" data-t="reviewsFoot">تقييمات منشورة</div>
+      </div>
+    </div>
+
+    <div class="today-head">
+      <h2 data-t="today">اليوم</h2>
+      <a href="#" id="reload-link" data-t="refreshNow">تحديث الآن</a>
+    </div>
+    <div class="cards today">
+      <div class="stat">
+        <div class="lbl" data-t="todayVisits">زيارات اليوم</div>
+        <div class="num" id="t-visits">—</div>
+      </div>
+      <div class="stat">
+        <div class="lbl" data-t="todayOrders">طلبات اليوم</div>
+        <div class="num" id="t-orders">—</div>
+      </div>
+      <div class="stat">
+        <div class="lbl" data-t="todayRequests">طلبات خاصة اليوم</div>
+        <div class="num" id="t-requests">—</div>
+      </div>
+    </div>
+
+    <div class="status" id="status" data-t="loading">جارٍ التحميل…</div>
+
+    <section class="adm-sec" id="orders-sec">
+      <div class="adm-sec-head">
+        <div>
+          <h2 data-t="ordersTitle">الطلبات</h2>
+          <p data-t="ordersSub">الاسم، المدينة، العنوان، الهاتف، المنتجات والمجموع.</p>
+        </div>
+        <span class="count-pill" id="orders-count">…</span>
+      </div>
+      <div id="orders-list"><div class="empty" data-t="loading">جارٍ التحميل…</div></div>
+    </section>
+
+    <section class="adm-sec" id="requests-sec">
+      <div class="adm-sec-head">
+        <div>
+          <h2 data-t="requestsTitle">طلبات المنتجات</h2>
+          <p data-t="requestsSub">الطلبات المرسلة من صفحة «طلب منتج».</p>
+        </div>
+        <span class="count-pill" id="requests-count">…</span>
+      </div>
+      <div id="requests-list"><div class="empty" data-t="loading">جارٍ التحميل…</div></div>
+    </section>
+
+    <section class="adm-sec" id="visitors-sec">
+      <div class="adm-sec-head">
+        <div>
+          <h2 data-t="visitorsTitle">الزوار</h2>
+          <p data-t="visitorsSub">آخر الأجهزة التي دخلت الموقع — بلا أسماء.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="count-pill" id="visitors-count">…</span>
+          <button type="button" class="mini-btn" id="clear-visitors" data-t="clearVisitors">مسح الزوار</button>
+        </div>
+      </div>
+      <div id="visitors-list"><div class="empty" data-t="loading">جارٍ التحميل…</div></div>
+    </section>
+
+    <section class="adm-sec" id="alerts-sec">
+      <div class="adm-sec-head">
+        <div>
+          <h2 data-t="alertsTitle">إشعارات الهاتف</h2>
+          <p data-t="alertsSub">تنبيه فوري عند كل طلب جديد.</p>
+        </div>
+      </div>
+      <div class="notify-box">
+        <div class="notif-row">
+          <button type="button" class="mini-btn" id="notif-enable" data-t="notifEnable">تفعيل الإشعارات</button>
+          <span class="notif-state" id="notif-state"></span>
+        </div>
+        <p data-t="ntfyText">باش يصلك تنبيه حتى والتطبيق مسدود، ثبت تطبيق ntfy المجاني واشترك في الموضوع:</p>
+        <div class="topic-row">
+          <code id="ntfy-topic">…</code>
+          <button type="button" class="mini-btn" id="copy-topic" data-t="copyTopic">نسخ الموضوع</button>
+          <a id="ntfy-link" href="#" target="_blank" rel="noopener" data-t="openNtfy">فتح ntfy</a>
+          <button type="button" class="mini-btn" id="test-notify" data-t="testNotify">تجربة الإشعار</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="ios-sheet" id="install-sheet" hidden>
+  <div class="ios-sheet-card" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
+    <button type="button" class="ios-sheet-x" id="install-sheet-x" aria-label="×">×</button>
+    <div class="ios-share" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+    </div>
+    <h2 id="install-sheet-title" data-t="installTitle">ثبّت MEDSHOP Admin فالأيفون</h2>
+    <p data-t="installText">غادي يولي بحال تطبيق مستقل — أيقونة فالشاشة الرئيسية.</p>
+    <ol class="ios-steps">
+      <li data-t="install1">حل هذه الصفحة فـ Safari (ماشي Chrome).</li>
+      <li data-t="install2">اضغط زر المشاركة فأسفل الشاشة.</li>
+      <li data-t="install3">اختار «إضافة إلى الشاشة الرئيسية».</li>
+      <li data-t="install4">اضغط «إضافة» — وسدّي الصفحة، حل الأيقونة الجديدة.</li>
+    </ol>
+    <button type="button" class="ios-sheet-ok" id="install-sheet-ok" data-t="ok">فهمت</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PIN = '2727';
+  var LANG_KEY = 'ms_admin_lang';
+  var LANG = 'ar';
+  try { LANG = localStorage.getItem(LANG_KEY) || 'ar'; } catch (e) {}
+  if (['ar', 'fr', 'en'].indexOf(LANG) < 0) LANG = 'ar';
+
+  var DICT = {
+    ar: {
+      docTitle: 'MEDSHOP — لوحة التحكم',
+      title: 'لوحة التحكم', sub: 'الطلبات والإشعارات مباشرة — من الهاتف.',
+      lockTitle: 'لوحة التحكم', lockText: 'أدخل رمز الدخول لمشاهدة الطلبات.',
+      pinPh: '••••', pinAria: 'رمز الدخول', enter: 'دخول', pinErr: 'رمز غير صحيح.',
+      install: 'تثبيت التطبيق', refresh: 'تحديث', store: 'الموقع',
+      newOrder: 'وصل طلب جديد', newRequest: 'وصل طلب منتج جديد', see: 'شوف الطلب',
+      visits: 'الزيارات', visitsFoot: 'زائر فريد تقريبًا (جهاز واحد في اليوم)',
+      pages: 'الصفحات', pagesFoot: 'كل صفحة تم فتحها',
+      ordersLabel: 'الطلبات', ordersFoot: 'طلبات مكتملة',
+      requestsLabel: 'الطلبات الخاصة', requestsFoot: 'طلبات منتج مرسلة',
+      reviewsLabel: 'الآراء', reviewsFoot: 'تقييمات منشورة',
+      today: 'اليوم', todayVisits: 'زيارات اليوم', todayOrders: 'طلبات اليوم', todayRequests: 'طلبات خاصة اليوم',
+      refreshNow: 'تحديث الآن', loading: 'جارٍ التحميل…',
+      ordersTitle: 'الطلبات', ordersSub: 'الاسم، المدينة، العنوان، الهاتف، المنتجات والمجموع.',
+      requestsTitle: 'طلبات المنتجات', requestsSub: 'الطلبات المرسلة من صفحة «طلب منتج».',
+      visitorsTitle: 'الزوار', visitorsSub: 'آخر الأجهزة التي دخلت الموقع — بلا أسماء.',
+      clearVisitors: 'مسح الزوار', visitorsCount: '{n} زائر',
+      alertsTitle: 'إشعارات الهاتف', alertsSub: 'تنبيه فوري عند كل طلب جديد.',
+      notifEnable: 'تفعيل الإشعارات', notifOn: 'الإشعارات مفعّلة على هذا الجهاز ✓',
+      notifDenied: 'الإشعارات ممنوعة — فعّلها من إعدادات المتصفح.',
+      notifUnsupported: 'هذا المتصفح لا يدعم إشعارات التطبيق — استعمل تطبيق ntfy.',
+      notifIosHint: 'على الأيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً، ثم فعّل الإشعارات.',
+      ntfyText: 'باش يصلك تنبيه حتى والتطبيق مسدود: ① ثبت تطبيق ntfy المجاني ② اضغط «فتح ntfy» ③ اضغط Subscribe فهاد الموضوع:',
+      copyTopic: 'نسخ الموضوع', copied: 'تم النسخ', openNtfy: 'فتح ntfy', testNotify: 'تجربة الإشعار',
+      noOrders: 'لا توجد طلبات بعد. أول طلب جديد سيظهر هنا مباشرة.',
+      noRequests: 'لا توجد طلبات منتجات بعد.',
+      noVisitors: 'لا يوجد زوار مسجلون بعد.',
+      loadFail: 'تعذّر التحميل. تحقق من الإنترنت وأعد المحاولة.',
+      ordersCount: '{n} طلب', requestsCount: '{n} طلب', visitorsCountShort: '{n} زائر',
+      statusNew: 'جديد', statusPreparing: 'قيد التحضير', statusShipped: 'تم الإرسال', statusDelivered: 'تم التوصيل', statusCancelled: 'ملغى',
+      call: 'اتصال', whatsapp: 'واتساب',
+      city: 'المدينة', address: 'العنوان', phone: 'الهاتف', notes: 'ملاحظات',
+      toCollect: 'المبلغ المطلوب', itemsLabel: 'اشترى',
+      size: 'المقاس', color: 'اللون',
+      notifOrderTitle: '🛍 طلب جديد', notifRequestTitle: '✉ طلب منتج جديد',
+      confirmClear: 'تحذف كل الزوار المسجلين؟',
+      statusFail: 'تعذّر تحديث حالة الطلب.', clearFail: 'تعذّر مسح الزوار.',
+      updated: 'آخر تحديث: {time} · تحديث تلقائي كل 30 ثانية',
+      partial: 'بعض الأرقام لم تُحمّل — أعد المحاولة. ',
+      installTitle: 'ثبّت MEDSHOP Admin فالأيفون',
+      installText: 'أيقونة خاصة فالشاشة الرئيسية كتحل لوحة التحكم مباشرة — ماشي المتجر.',
+      install1: 'حل هذه الصفحة فـ Safari (ماشي Chrome).',
+      install2: 'اضغط زر المشاركة فأسفل الشاشة.',
+      install3: 'اختار «إضافة إلى الشاشة الرئيسية».',
+      install4: 'اضغط «إضافة» — وسدّي الصفحة، حل الأيقونة الجديدة.',
+      ok: 'فهمت',
+      reqProduct: 'المنتج', reqBudget: 'الميزانية', reqCategory: 'الفئة', reqDetails: 'تفاصيل',
+      catHomme: 'ملابس الرجال', catFemme: 'ملابس النساء', catShoes: 'أحذية', catAccessories: 'إكسسوارات',
+      now: 'الآن', agoMin: '{n} د', agoHour: '{n} س', agoDay: '{n} ي',
+      lastPage: 'آخر صفحة', langLabel: 'اللغة', pagesSeen: '{n} صفحات',
+      actionCheckout: 'حاول تأكيد طلب', actionSaved: 'تم حفظ الطلب', actionFailed: 'فشل حفظ الطلب',
+      waMsg: 'سلام {name}، بخصوص طلبك #{no} من MEDSHOP'
+    },
+    fr: {
+      docTitle: 'MEDSHOP — Tableau de bord',
+      title: 'Tableau de bord', sub: 'Commandes et notifications en direct — depuis le téléphone.',
+      lockTitle: 'Tableau de bord', lockText: 'Entrez le code pour voir les commandes.',
+      pinPh: '••••', pinAria: 'Code d’accès', enter: 'Entrer', pinErr: 'Code incorrect.',
+      install: 'Installer l’app', refresh: 'Actualiser', store: 'Boutique',
+      newOrder: 'Nouvelle commande', newRequest: 'Nouvelle demande', see: 'Voir',
+      visits: 'Visites', visitsFoot: 'Visiteurs uniques (un appareil par jour)',
+      pages: 'Pages vues', pagesFoot: 'Chaque page ouverte',
+      ordersLabel: 'Commandes', ordersFoot: 'Commandes enregistrées',
+      requestsLabel: 'Demandes', requestsFoot: 'Demandes de produit',
+      reviewsLabel: 'Avis', reviewsFoot: 'Avis publiés',
+      today: 'Aujourd’hui', todayVisits: 'Visites', todayOrders: 'Commandes', todayRequests: 'Demandes',
+      refreshNow: 'Actualiser', loading: 'Chargement…',
+      ordersTitle: 'Commandes', ordersSub: 'Nom, ville, adresse, téléphone, articles et total.',
+      requestsTitle: 'Demandes de produit', requestsSub: 'Envoyées depuis la page « Demande de produit ».',
+      visitorsTitle: 'Visiteurs', visitorsSub: 'Derniers appareils — sans noms.',
+      clearVisitors: 'Effacer', visitorsCount: '{n} visiteurs',
+      alertsTitle: 'Notifications', alertsSub: 'Alerte à chaque nouvelle commande.',
+      notifEnable: 'Activer les notifications', notifOn: 'Notifications activées sur cet appareil ✓',
+      notifDenied: 'Notifications bloquées — autorisez-les dans le navigateur.',
+      notifUnsupported: 'Ce navigateur ne gère pas les notifications — utilisez l’app ntfy.',
+      notifIosHint: 'Sur iPhone : installez d’abord l’app sur l’écran d’accueil, puis activez.',
+      ntfyText: 'Pour être alerté même app fermée : ① installez l’app gratuite ntfy ② ouvrez « Ouvrir ntfy » ③ appuyez sur Subscribe dans ce sujet :',
+      copyTopic: 'Copier', copied: 'Copié', openNtfy: 'Ouvrir ntfy', testNotify: 'Tester',
+      noOrders: 'Aucune commande pour le moment. La prochaine apparaîtra ici.',
+      noRequests: 'Aucune demande de produit.',
+      noVisitors: 'Aucun visiteur enregistré.',
+      loadFail: 'Chargement impossible. Vérifiez la connexion.',
+      ordersCount: '{n} commandes', requestsCount: '{n} demandes', visitorsCountShort: '{n} visiteurs',
+      statusNew: 'Nouvelle', statusPreparing: 'En préparation', statusShipped: 'Expédiée', statusDelivered: 'Livrée', statusCancelled: 'Annulée',
+      call: 'Appeler', whatsapp: 'WhatsApp',
+      city: 'Ville', address: 'Adresse', phone: 'Téléphone', notes: 'Notes',
+      toCollect: 'À encaisser', itemsLabel: 'A acheté',
+      size: 'Taille', color: 'Couleur',
+      notifOrderTitle: '🛍 Nouvelle commande', notifRequestTitle: '✉ Nouvelle demande',
+      confirmClear: 'Effacer tous les visiteurs enregistrés ?',
+      statusFail: 'Impossible de changer le statut.', clearFail: 'Impossible d’effacer.',
+      updated: 'Mis à jour : {time} · auto toutes les 30 s',
+      partial: 'Certains chiffres n’ont pas chargé. ',
+      installTitle: 'Installer MEDSHOP Admin sur iPhone',
+      installText: 'Une icône dédiée sur l’écran d’accueil qui ouvre directement le tableau de bord — pas la boutique.',
+      install1: 'Ouvrez cette page dans Safari (pas Chrome).',
+      install2: 'Touchez Partager en bas de l’écran.',
+      install3: 'Choisissez « Sur l’écran d’accueil ».',
+      install4: 'Touchez « Ajouter » — puis ouvrez la nouvelle icône.',
+      ok: 'Compris',
+      reqProduct: 'Produit', reqBudget: 'Budget', reqCategory: 'Catégorie', reqDetails: 'Détails',
+      catHomme: 'Vêtements Homme', catFemme: 'Vêtements Femme', catShoes: 'Chaussures', catAccessories: 'Accessoires',
+      now: 'maintenant', agoMin: '{n} min', agoHour: '{n} h', agoDay: '{n} j',
+      lastPage: 'Dernière page', langLabel: 'Langue', pagesSeen: '{n} pages',
+      actionCheckout: 'a tenté de commander', actionSaved: 'commande enregistrée', actionFailed: 'échec d’enregistrement',
+      waMsg: 'Bonjour {name}, au sujet de votre commande MEDSHOP #{no}'
+    },
+    en: {
+      docTitle: 'MEDSHOP — Dashboard',
+      title: 'Dashboard', sub: 'Orders and alerts live — from your phone.',
+      lockTitle: 'Dashboard', lockText: 'Enter the code to view orders.',
+      pinPh: '••••', pinAria: 'Access code', enter: 'Enter', pinErr: 'Wrong code.',
+      install: 'Install app', refresh: 'Refresh', store: 'Store',
+      newOrder: 'New order', newRequest: 'New request', see: 'View',
+      visits: 'Visits', visitsFoot: 'Unique visitors (one device per day)',
+      pages: 'Page views', pagesFoot: 'Every page opened',
+      ordersLabel: 'Orders', ordersFoot: 'Orders recorded',
+      requestsLabel: 'Requests', requestsFoot: 'Product requests',
+      reviewsLabel: 'Reviews', reviewsFoot: 'Published reviews',
+      today: 'Today', todayVisits: 'Visits', todayOrders: 'Orders', todayRequests: 'Requests',
+      refreshNow: 'Refresh', loading: 'Loading…',
+      ordersTitle: 'Orders', ordersSub: 'Name, city, address, phone, items and total.',
+      requestsTitle: 'Product requests', requestsSub: 'Sent from the product request page.',
+      visitorsTitle: 'Visitors', visitorsSub: 'Latest devices — no names.',
+      clearVisitors: 'Clear', visitorsCount: '{n} visitors',
+      alertsTitle: 'Notifications', alertsSub: 'Alert on every new order.',
+      notifEnable: 'Enable notifications', notifOn: 'Notifications enabled on this device ✓',
+      notifDenied: 'Notifications blocked — allow them in the browser.',
+      notifUnsupported: 'This browser cannot show app notifications — use the ntfy app.',
+      notifIosHint: 'On iPhone: install the app to the home screen first, then enable.',
+      ntfyText: 'To get alerts even when the app is closed: ① install the free ntfy app ② open “Open ntfy” ③ tap Subscribe on this topic:',
+      copyTopic: 'Copy', copied: 'Copied', openNtfy: 'Open ntfy', testNotify: 'Test',
+      noOrders: 'No orders yet. The next one will appear here instantly.',
+      noRequests: 'No product requests yet.',
+      noVisitors: 'No visitors recorded yet.',
+      loadFail: 'Could not load. Check your connection.',
+      ordersCount: '{n} orders', requestsCount: '{n} requests', visitorsCountShort: '{n} visitors',
+      statusNew: 'New', statusPreparing: 'Preparing', statusShipped: 'Shipped', statusDelivered: 'Delivered', statusCancelled: 'Cancelled',
+      call: 'Call', whatsapp: 'WhatsApp',
+      city: 'City', address: 'Address', phone: 'Phone', notes: 'Notes',
+      toCollect: 'To collect', itemsLabel: 'Bought',
+      size: 'Size', color: 'Colour',
+      notifOrderTitle: '🛍 New order', notifRequestTitle: '✉ New request',
+      confirmClear: 'Clear all recorded visitors?',
+      statusFail: 'Could not update the status.', clearFail: 'Could not clear.',
+      updated: 'Updated {time} · auto every 30 s',
+      partial: 'Some figures failed to load. ',
+      installTitle: 'Install MEDSHOP Admin on iPhone',
+      installText: 'A dedicated icon on your home screen that opens the dashboard directly — not the store.',
+      install1: 'Open this page in Safari (not Chrome).',
+      install2: 'Tap Share at the bottom of the screen.',
+      install3: 'Choose “Add to Home Screen”.',
+      install4: 'Tap “Add” — then open the new icon.',
+      ok: 'Got it',
+      reqProduct: 'Product', reqBudget: 'Budget', reqCategory: 'Category', reqDetails: 'Details',
+      catHomme: "Men's clothing", catFemme: "Women's clothing", catShoes: 'Shoes', catAccessories: 'Accessories',
+      now: 'now', agoMin: '{n} min', agoHour: '{n} h', agoDay: '{n} d',
+      lastPage: 'Last page', langLabel: 'Language', pagesSeen: '{n} pages',
+      actionCheckout: 'tried to order', actionSaved: 'order saved', actionFailed: 'save failed',
+      waMsg: 'Hello {name}, about your MEDSHOP order #{no}'
+    }
+  };
+
+  function t(key, vars) {
+    var s = (DICT[LANG] && DICT[LANG][key]) || DICT.ar[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) { s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]); });
+    }
+    return s;
+  }
+
+  var lockView = document.getElementById('lock-view');
+  var dashView = document.getElementById('dash-view');
+  var pinForm = document.getElementById('pin-form');
+  var pinInput = document.getElementById('pin');
+  var pinErr = document.getElementById('pin-err');
+  var statusEl = document.getElementById('status');
+  var started = false;
+  var timer = null;
+  var orders = [];
+  var requests = [];
+  var visitors = [];
+  var lastTopOrder = null;
+  var lastTopRequest = null;
+  var firstDataLoad = true;
+  var alertTarget = 'orders';
+  var installBtn = document.getElementById('install-app');
+  var deferredPrompt = null;
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var sheet = document.getElementById('install-sheet');
+  var notifBtn = document.getElementById('notif-enable');
+  var notifState = document.getElementById('notif-state');
+
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function setText(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = (v === null || v === undefined) ? '—' : String(v);
+  }
+
+  function money(v) {
+    return (Number(v) || 0).toLocaleString('fr-MA') + ' DH';
+  }
+
+  function locale() {
+    return LANG === 'ar' ? 'ar-MA' : (LANG === 'fr' ? 'fr-MA' : 'en-GB');
+  }
+
+  function fmtDate(value) {
+    if (!value) return '—';
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '—';
+    try {
+      return d.toLocaleString(locale(), {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) { return d.toLocaleString(); }
+  }
+
+  function waPhone(phone) {
+    var d = String(phone || '').replace(/[^\d]/g, '');
+    if (d.charAt(0) === '0') d = '212' + d.slice(1);
+    return d;
+  }
+
+  var STATUS_KEYS = ['new', 'preparing', 'shipped', 'delivered', 'cancelled'];
+  function statusLabel(k) {
+    var map = {
+      new: 'statusNew', preparing: 'statusPreparing', shipped: 'statusShipped',
+      delivered: 'statusDelivered', cancelled: 'statusCancelled'
+    };
+    return t(map[k] || 'statusNew');
+  }
+
+  function statusBadge(s) {
+    var key = STATUS_KEYS.indexOf(s) > -1 ? s : 'new';
+    return '<span class="badge ' + key + '">' + esc(statusLabel(key)) + '</span>';
+  }
+
+  function orderItemsSummary(o) {
+    var items = Array.isArray(o.items) ? o.items : [];
+    return items.map(function (it) {
+      var meta = [it.size ? (it.size) : '', it.color || ''].filter(Boolean).join('/');
+      return (it.qty || 1) + '× ' + (it.name || it.id) + (meta ? ' (' + meta + ')' : '');
+    }).join(', ');
+  }
+
+  function orderCard(o) {
+    var items = Array.isArray(o.items) ? o.items : [];
+    var lines = items.map(function (it) {
+      var meta = [it.size ? (t('size') + ' ' + it.size) : '', it.color || ''].filter(Boolean).join(' · ');
+      return '<li><span class="it-name">' + esc(it.name || it.id) +
+        (meta ? '<small>' + esc(meta) + '</small>' : '') +
+        '</span><span class="it-price">' + esc(it.qty) + ' × ' + money(it.price) + '</span></li>';
+    }).join('');
+    var phone = String(o.phone || '');
+    var email = String(o.email || '');
+    var wa = waPhone(phone);
+    var street = [o.address, o.address2].filter(Boolean).join(' — ');
+    var options = STATUS_KEYS.map(function (k) {
+      return '<option value="' + k + '"' + ((o.status || 'new') === k ? ' selected' : '') + '>' + esc(statusLabel(k)) + '</option>';
+    }).join('');
+    var waText = encodeURIComponent(t('waMsg', { name: o.name || '', no: o.no || '' }));
+
+    return '<article class="order' + ((o.status || 'new') === 'new' ? ' is-new' : '') + '">' +
+      '<div class="order-head">' +
+        '<div><span class="order-no">#' + esc(o.no || '—') + '</span>' +
+          '<span class="order-date">' + esc(fmtDate(o.date)) + '</span></div>' +
+        statusBadge(o.status) +
+      '</div>' +
+      '<div class="cust">' + esc(o.name || '—') + '</div>' +
+      '<div class="contact">' +
+        (phone ? '<span class="num">' + esc(phone) + '</span>' +
+          '<a class="act" href="tel:' + esc(phone) + '">📞 ' + esc(t('call')) + '</a>' +
+          '<a class="act wa" href="https://wa.me/' + esc(wa) + '?text=' + waText + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : '') +
+        (email ? '<a class="act" href="mailto:' + esc(email) + '">✉ ' + esc(email) + '</a>' : '') +
+      '</div>' +
+      '<div class="addr">' +
+        (o.city ? '<div><b>' + esc(t('city')) + '</b> ' + esc(o.city) + '</div>' : '') +
+        (street ? '<div><b>' + esc(t('address')) + '</b> ' + esc(street) + '</div>' : '') +
+        (phone ? '<div><b>' + esc(t('phone')) + '</b> ' + esc(phone) + '</div>' : '') +
+      '</div>' +
+      (o.notes ? '<div class="order-notes"><b>' + esc(t('notes')) + '</b> ' + esc(o.notes) + '</div>' : '') +
+      (lines ? '<ul class="items">' + lines + '</ul>' : '') +
+      '<div class="order-foot">' +
+        '<div class="order-total"><small>' + esc(t('toCollect')) + '</small>' + money(o.total) + '</div>' +
+        '<select class="status-sel" data-order-status="' + esc(o.no || '') + '" aria-label="' + esc(t('ordersTitle')) + '">' + options + '</select>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function requestCard(r) {
+    var cat = r.category || '';
+    var catKey = 'cat' + (cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : '');
+    var catLabel = cat ? t(catKey) : '';
+    var phone = String(r.phone || '');
+    var wa = waPhone(phone);
+    var chips = [
+      catLabel ? (t('reqCategory') + ': ' + catLabel) : '',
+      r.budget ? (t('reqBudget') + ': ' + r.budget + ' DH') : ''
+    ].filter(Boolean).map(function (x) {
+      return '<span class="req-chip">' + esc(x) + '</span>';
+    }).join('');
+
+    return '<article class="order">' +
+      '<div class="order-head">' +
+        '<div><span class="order-no">#' + esc(r.no || '—') + '</span>' +
+          '<span class="order-date">' + esc(fmtDate(r.date)) + '</span></div>' +
+        statusBadge(r.status || 'new') +
+      '</div>' +
+      '<div class="cust">' + esc(r.name || '—') + '</div>' +
+      '<div class="contact">' +
+        (phone ? '<span class="num">' + esc(phone) + '</span>' +
+          '<a class="act" href="tel:' + esc(phone) + '">📞 ' + esc(t('call')) + '</a>' +
+          '<a class="act wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : '') +
+        (r.email ? '<a class="act" href="mailto:' + esc(r.email) + '">✉ ' + esc(r.email) + '</a>' : '') +
+      '</div>' +
+      (r.product ? '<div class="addr"><div><b>' + esc(t('reqProduct')) + '</b> ' + esc(r.product) + '</div></div>' : '') +
+      (chips ? '<div class="req-info">' + chips + '</div>' : '') +
+      (r.details ? '<p class="req-text">' + esc(r.details) + '</p>' : '') +
+    '</article>';
+  }
+
+  function ago(ts) {
+    var diff = Date.now() - (Number(ts) || 0);
+    if (diff < 0) diff = 0;
+    var m = Math.floor(diff / 60000);
+    if (m < 1) return t('now');
+    if (m < 60) return t('agoMin', { n: m });
+    var h = Math.floor(m / 60);
+    if (h < 24) return t('agoHour', { n: h });
+    return t('agoDay', { n: Math.floor(h / 24) });
+  }
+
+  function visitorCard(v) {
+    var place = [v.city, v.country].filter(Boolean).join(', ') || '—';
+    var device = v.device || '—';
+    var browser = v.browser || '';
+    var icon = /iPhone|Android|iPad/i.test(device) ? '📱' : '💻';
+    var live = (Date.now() - (Number(v.last) || 0)) < 120000;
+    var ACT = { checkout_submit: 'actionCheckout', order_saved: 'actionSaved', order_failed: 'actionFailed' };
+    var action = v.lastAction ? (t('lastPage') + ' · ' + t(ACT[v.lastAction] || 'lastPage')) : '';
+    return '<article class="v-card">' +
+      '<div class="v-top">' +
+        '<span class="v-id">#' + esc(String(v.id || '').slice(0, 8)) + '</span>' +
+        (live ? '<span class="v-now">● ' + esc(t('now')) + '</span>' : '<span class="v-meta">' + esc(ago(v.last)) + '</span>') +
+      '</div>' +
+      '<div class="v-main">' + icon + ' ' + esc(place) + '</div>' +
+      '<div class="v-meta">' + esc(device) + (browser ? ' · ' + esc(browser) : '') +
+        ' · ' + esc(t('pagesSeen', { n: v.pages || 0 })) +
+        ' · ' + esc(t('langLabel')) + ': ' + esc((v.lang || '—').toUpperCase()) + '</div>' +
+      '<div class="v-page">' + esc(t('lastPage')) + ': ' + esc(v.lastPage || '—') + '</div>' +
+      (action ? '<div class="v-page">' + esc(action) + '</div>' : '') +
+    '</article>';
+  }
+
+  function renderVisitors() {
+    var el = document.getElementById('visitors-list');
+    var count = document.getElementById('visitors-count');
+    if (!el) return;
+    count.textContent = t('visitorsCount', { n: visitors.length });
+    if (!visitors.length) { el.innerHTML = '<div class="empty">' + esc(t('noVisitors')) + '</div>'; return; }
+    el.innerHTML = visitors.map(visitorCard).join('');
+  }
+
+  function renderOrders() {
+    var el = document.getElementById('orders-list');
+    var count = document.getElementById('orders-count');
+    if (!el) return;
+    count.textContent = t('ordersCount', { n: orders.length });
+    if (!orders.length) { el.innerHTML = '<div class="empty">' + esc(t('noOrders')) + '</div>'; return; }
+    el.innerHTML = orders.map(orderCard).join('');
+  }
+
+  function renderRequests() {
+    var el = document.getElementById('requests-list');
+    var count = document.getElementById('requests-count');
+    if (!el) return;
+    count.textContent = t('requestsCount', { n: requests.length });
+    if (!requests.length) { el.innerHTML = '<div class="empty">' + esc(t('noRequests')) + '</div>'; return; }
+    el.innerHTML = requests.map(requestCard).join('');
+  }
+
+  function loadStats() {
+    if (!window.STATS) { statusEl.textContent = '—'; return; }
+    var api = window.STATS;
+    Promise.all([
+      api.get('visits'), api.get('pageviews'), api.get('orders'), api.get('requests'), api.get('reviews'),
+      api.getToday('visits'), api.getToday('orders'), api.getToday('requests')
+    ]).then(function (v) {
+      setText('s-visits', v[0]);
+      setText('s-pageviews', v[1]);
+      setText('s-orders', v[2]);
+      setText('s-requests', v[3]);
+      setText('s-reviews', v[4]);
+      setText('t-visits', v[5]);
+      setText('t-orders', v[6]);
+      setText('t-requests', v[7]);
+      var failed = v.some(function (x) { return x === null; });
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(now.getMinutes()).padStart(2, '0');
+      statusEl.innerHTML = (failed ? esc(t('partial')) : '') +
+        esc(t('updated', { time: hh + ':' + mm }));
+    });
+  }
+
+  function loadData() {
+    if (!window.DB) return;
+    var pOrders = window.DB.getOrders ? window.DB.getOrders().catch(function () { return []; }) : Promise.resolve([]);
+    var pRequests = window.DB.getRequests ? window.DB.getRequests().catch(function () { return []; }) : Promise.resolve([]);
+    var pVisitors = window.DB.getVisitors ? window.DB.getVisitors().catch(function () { return []; }) : Promise.resolve([]);
+    Promise.all([pOrders, pRequests, pVisitors]).then(function (res) {
+      orders = res[0] || [];
+      requests = res[1] || [];
+      visitors = res[2] || [];
+      orders.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+      requests.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+      visitors.sort(function (a, b) { return (b.last || 0) - (a.last || 0); });
+      renderOrders();
+      renderRequests();
+      renderVisitors();
+
+      var topOrder = orders[0] && orders[0].no;
+      var topRequest = requests[0] && requests[0].no;
+      var newOrder = !firstDataLoad && topOrder && topOrder !== lastTopOrder;
+      var newRequest = !firstDataLoad && topRequest && topRequest !== lastTopRequest;
+      if (newOrder || newRequest) {
+        var banner = document.getElementById('new-alert');
+        var label = document.getElementById('alert-text');
+        alertTarget = newOrder ? 'orders' : 'requests';
+        label.textContent = t(newOrder ? 'newOrder' : 'newRequest');
+        banner.hidden = false;
+        document.title = '🔴 ' + t(newOrder ? 'newOrder' : 'newRequest') + ' — MEDSHOP';
+        if (newOrder) osNotify(t('notifOrderTitle'), orderNotifBody(orders[0]));
+        else osNotify(t('notifRequestTitle'), (requests[0].name || '') + ' — ' + (requests[0].product || ''));
+      }
+      lastTopOrder = topOrder || null;
+      lastTopRequest = topRequest || null;
+      firstDataLoad = false;
+    }).catch(function () {
+      document.getElementById('orders-list').innerHTML = '<div class="empty">' + esc(t('loadFail')) + '</div>';
+      document.getElementById('requests-list').innerHTML = '<div class="empty">' + esc(t('loadFail')) + '</div>';
+    });
+  }
+
+  function orderNotifBody(o) {
+    if (!o) return '';
+    var parts = [];
+    if (o.name) parts.push(o.name);
+    if (o.city) parts.push(o.city);
+    var items = orderItemsSummary(o);
+    if (items) parts.push(items);
+    if (o.notes) parts.push('📝 ' + o.notes);
+    parts.push(money(o.total));
+    return parts.join(' · ');
+  }
+
+  function osNotify(title, body) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    var opts = {
+      body: body || '',
+      icon: 'assets/brand/icon-192.png',
+      badge: 'assets/brand/icon-192.png',
+      tag: 'medshop-order',
+      renotify: true,
+      data: { url: 'admin.html' }
+    };
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(function (reg) {
+          if (reg.showNotification) reg.showNotification(title, opts);
+        }).catch(function () {
+          try { new Notification(title, opts); } catch (e) {}
+        });
+      } else {
+        new Notification(title, opts);
+      }
+    } catch (e) {}
+  }
+
+  function refreshNotifUI() {
+    if (!notifBtn) return;
+    var supported = 'Notification' in window;
+    if (!supported) {
+      notifState.textContent = t('notifUnsupported');
+      notifBtn.hidden = true;
+      return;
+    }
+    if (Notification.permission === 'granted') {
+      notifState.textContent = t('notifOn');
+      notifBtn.hidden = true;
+    } else if (Notification.permission === 'denied') {
+      notifState.textContent = t('notifDenied');
+      notifBtn.hidden = true;
+    } else {
+      notifState.textContent = isIOS && !isStandalone ? t('notifIosHint') : '';
+      notifBtn.hidden = false;
+    }
+  }
+
+  if (notifBtn) {
+    notifBtn.addEventListener('click', function () {
+      if (!('Notification' in window)) { refreshNotifUI(); return; }
+      var r = Notification.requestPermission(function () { refreshNotifUI(); });
+      if (r && r.then) r.then(function () { refreshNotifUI(); }).catch(function () {});
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    document.title = t('docTitle');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+      el.textContent = t(el.getAttribute('data-t'));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t-ph]'), function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-t-ph')));
+    });
+    var inp = document.getElementById('pin');
+    if (inp) inp.setAttribute('aria-label', t('pinAria'));
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === LANG);
+    });
+    if (started) {
+      renderOrders();
+      renderRequests();
+      renderVisitors();
+      refreshNotifUI();
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      if (['ar', 'fr', 'en'].indexOf(l) < 0 || l === LANG) return;
+      LANG = l;
+      try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+      applyLang();
+      if (started) { loadStats(); }
+    });
+  });
+
+  function openInstallSheet() {
+    if (!sheet) return;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeInstallSheet() {
+    if (!sheet) return;
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+    try { localStorage.setItem('ms_ios_hint', '1'); } catch (e) {}
+  }
+
+  function unlocked() {
+    try { return sessionStorage.getItem('ms_admin') === '1'; } catch (e) { return false; }
+  }
+
+  function showDash() {
+    lockView.hidden = true;
+    dashView.hidden = false;
+    if (!started) {
+      started = true;
+      loadStats();
+      loadData();
+      timer = setInterval(function () { loadStats(); loadData(); }, 30000);
+      if (isIOS && !isStandalone) {
+        var hinted = false;
+        try { hinted = localStorage.getItem('ms_ios_hint') === '1'; } catch (e) {}
+        if (!hinted) setTimeout(openInstallSheet, 1400);
+      }
+    }
+  }
+
+  pinForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (pinInput.value.trim() === PIN) {
+      try { sessionStorage.setItem('ms_admin', '1'); } catch (err) {}
+      showDash();
+    } else {
+      pinErr.textContent = t('pinErr');
+      pinInput.value = '';
+      pinInput.focus();
+    }
+  });
+
+  document.getElementById('orders-list').addEventListener('change', function (e) {
+    var sel = e.target.closest('[data-order-status]');
+    if (!sel) return;
+    var no = sel.getAttribute('data-order-status');
+    var val = sel.value;
+    if (!no || !window.DB) return;
+    sel.disabled = true;
+    window.DB.setOrderStatus(no, val).then(function () {
+      orders = orders.map(function (o) {
+        if (o.no === no) o.status = val;
+        return o;
+      });
+      renderOrders();
+    }).catch(function () {
+      sel.disabled = false;
+      alert(t('statusFail'));
+    });
+  });
+
+  document.getElementById('refresh').addEventListener('click', function () { loadStats(); loadData(); });
+  document.getElementById('reload-link').addEventListener('click', function (e) { e.preventDefault(); loadStats(); loadData(); });
+
+  document.querySelector('[data-see-orders]').addEventListener('click', function () {
+    var sec = document.getElementById(alertTarget === 'requests' ? 'requests-sec' : 'orders-sec');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.querySelector('[data-dismiss-alert]').addEventListener('click', function () {
+    document.getElementById('new-alert').hidden = true;
+    document.title = t('docTitle');
+  });
+
+  document.getElementById('clear-visitors').addEventListener('click', function () {
+    if (!window.confirm(t('confirmClear'))) return;
+    if (!window.DB) return;
+    window.DB.clearVisitors().then(function () {
+      visitors = [];
+      renderVisitors();
+    }).catch(function () { alert(t('clearFail')); });
+  });
+
+  if (window.NOTIFY) {
+    document.getElementById('ntfy-topic').textContent = window.NOTIFY.topic;
+    document.getElementById('ntfy-link').href = window.NOTIFY.url;
+  }
+  document.getElementById('copy-topic').addEventListener('click', function () {
+    var text = window.NOTIFY ? window.NOTIFY.topic : document.getElementById('ntfy-topic').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        var b = document.getElementById('copy-topic');
+        b.textContent = t('copied');
+        setTimeout(function () { b.textContent = t('copyTopic'); }, 1800);
+      }).catch(function () {});
+    }
+  });
+  document.getElementById('test-notify').addEventListener('click', function () {
+    if (!window.NOTIFY) return;
+    window.NOTIFY.test();
+    var btn = this;
+    btn.textContent = '…';
+    setTimeout(function () { btn.textContent = t('testNotify'); }, 1800);
+  });
+
+  if (installBtn && !isStandalone) installBtn.hidden = false;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (deferredPrompt) {
+        try {
+          var p = deferredPrompt.prompt();
+          if (p && p.catch) p.catch(function () {});
+          if (deferredPrompt.userChoice && deferredPrompt.userChoice.then) {
+            deferredPrompt.userChoice.then(function () {
+              deferredPrompt = null;
+              installBtn.hidden = true;
+            }).catch(function () {});
+          }
+          return;
+        } catch (e) { deferredPrompt = null; }
+      }
+      if (isIOS) openInstallSheet();
+      else alert(t('install3'));
+    });
+  }
+  if (sheet) {
+    document.getElementById('install-sheet-x').addEventListener('click', closeInstallSheet);
+    document.getElementById('install-sheet-ok').addEventListener('click', closeInstallSheet);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) closeInstallSheet(); });
+  }
+  window.addEventListener('appinstalled', function () {
+    if (installBtn) installBtn.hidden = true;
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (isStandalone && installBtn) installBtn.hidden = true;
+    if (started) { loadStats(); loadData(); }
+  });
+  window.addEventListener('focus', function () { if (started) { loadStats(); loadData(); } });
+  window.addEventListener('online', function () { if (started) { loadStats(); loadData(); } });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      return reg.update();
+    }).catch(function () {});
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (window.__msSwReloaded) return;
+      window.__msSwReloaded = true;
+      location.reload();
+    });
+  }
+
+  applyLang();
+  refreshNotifUI();
+
+  if (unlocked()) showDash();
+  else setTimeout(function () { pinInput.focus(); }, 300);
+})();
+</script>
+</body>
+</html>
