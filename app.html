@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="meta.app.title">Installer l’app — MEDSHOP</title>
+<meta name="description" data-i18n-content="meta.app.desc" content="Installez MEDSHOP sur iPhone ou Android : application gratuite, plein écran.">
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MEDSHOP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js?v=25"></script>
+<script src="assets/js/stats.js?v=25"></script>
+</head>
+<body data-page="app" data-nav="home">
+
+<div id="site-header"></div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="crumbs">
+        <a href="index.html" data-i18n="pd.home">Accueil</a><i>/</i><span data-i18n="app.crumb">Application</span>
+      </div>
+      <span class="kicker" data-i18n="app.kicker">Application MEDSHOP</span>
+      <h1 style="margin-top:1rem" data-i18n-html="app.title">Installez l’app,<br>gardez la boutique à portée.</h1>
+      <p data-i18n="app.sub"></p>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="app-grid">
+
+        <article class="app-card rv" id="ios">
+          <div class="app-card-head">
+            <span class="kicker" data-i18n="app.iosKicker">iPhone &amp; iPad</span>
+            <span class="app-badge" data-i18n="app.iosBadge">Safari · gratuit</span>
+          </div>
+          <h2 class="display" data-i18n="app.iosTitle">Sans App Store</h2>
+          <p class="muted" data-i18n="app.iosText"></p>
+          <ol class="pwa-steps">
+            <li data-i18n="app.ios1"></li>
+            <li data-i18n="app.ios2"></li>
+            <li data-i18n="app.ios3"></li>
+          </ol>
+          <p class="app-note" data-i18n="app.iosNote"></p>
+          <a class="btn btn-sm" href="index.html" data-i18n="app.openSite">Ouvrir la boutique</a>
+        </article>
+
+        <article class="app-card rv" id="android">
+          <div class="app-card-head">
+            <span class="kicker">Android</span>
+            <span class="app-badge" data-i18n="app.androidBadge">Chrome · gratuit</span>
+          </div>
+          <h2 class="display" data-i18n="app.androidTitle">Installer sur Android</h2>
+          <p class="muted" data-i18n="app.androidText"></p>
+
+          <button type="button" class="btn btn-solid app-install-btn" id="app-install" data-i18n="app.installBtn">Installer l’application</button>
+          <p class="app-meta" data-i18n="app.installMeta">Sans fichier · plein écran · mises à jour automatiques</p>
+          <p class="pwa-hint" id="app-install-hint" hidden data-i18n="app.installHint"></p>
+
+          <div class="app-sep"><span data-i18n="app.or">ou</span></div>
+
+          <a class="btn btn-sm app-apk-btn" href="download/MEDSHOP.apk" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            <span data-i18n="app.apkBtn">Télécharger l’APK (1,1 Mo)</span>
+          </a>
+          <p class="app-meta" data-i18n="app.apkMeta">Version 1.0 · signée · Android 7+</p>
+          <ol class="pwa-steps">
+            <li data-i18n="app.and1"></li>
+            <li data-i18n="app.and2"></li>
+            <li data-i18n="app.and3"></li>
+          </ol>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight sec-light">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="t">
+          <span class="kicker" data-i18n="app.qrKicker">Depuis un ordinateur</span>
+          <h2 class="display" data-i18n="app.qrTitle">Scannez, c’est tout</h2>
+          <p class="muted" data-i18n="app.qrText"></p>
+        </div>
+      </div>
+      <div class="app-qr">
+        <figure class="app-qr-item">
+          <img src="assets/img/qr-app.png" alt="QR — page d’installation MEDSHOP" width="198" height="198" loading="lazy">
+          <figcaption data-i18n="app.qrSite">Page d’installation</figcaption>
+        </figure>
+        <figure class="app-qr-item">
+          <img src="assets/img/qr-apk.png" alt="QR — fichier APK MEDSHOP" width="198" height="198" loading="lazy">
+          <figcaption data-i18n="app.qrApk">Fichier APK</figcaption>
+        </figure>
+      </div>
+      <p class="app-foot-note" data-i18n="app.note"></p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js?v=25"></script>
+<script src="assets/js/core.js?v=25"></script>
+<script src="assets/js/pages.js?v=25"></script>
+<script src="assets/js/track.js?v=25"></script>
+</body>
+</html>
