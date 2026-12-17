@@ -242,7 +242,9 @@
     ['homme', 'shop.html?cat=homme', 'homme'],
     ['femme', 'shop.html?cat=femme', 'femme'],
     ['shoes', 'shop.html?cat=shoes', 'shoes'],
-    ['acc', 'shop.html?cat=accessories', 'accessories']
+    ['acc', 'shop.html?cat=accessories', 'accessories'],
+    ['lunettes', 'shop.html?cat=lunettes', 'lunettes'],
+    ['caps', 'shop.html?cat=casquettes', 'casquettes']
   ];
 
   function langHTML(extraClass) {

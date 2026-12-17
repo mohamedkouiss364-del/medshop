@@ -89,7 +89,9 @@
       "acc": "Accessoires",
       "new": "Nouveautés",
       "account": "Mes commandes",
-      "wish": "Favoris"
+      "wish": "Favoris",
+      "lunettes": "Lunettes",
+      "caps": "Casquettes"
     },
     "common": {
       "search": "Rechercher",
@@ -706,7 +708,9 @@
       "acc": "Accessories",
       "new": "New In",
       "account": "My orders",
-      "wish": "Wishlist"
+      "wish": "Wishlist",
+      "lunettes": "Sunglasses",
+      "caps": "Caps"
     },
     "common": {
       "search": "Search",
@@ -1323,7 +1327,9 @@
       "acc": "إكسسوارات",
       "new": "جديد",
       "account": "طلباتي",
-      "wish": "المفضلة"
+      "wish": "المفضلة",
+      "lunettes": "نظارات شمسية",
+      "caps": "قبعات"
     },
     "common": {
       "search": "ابحث",

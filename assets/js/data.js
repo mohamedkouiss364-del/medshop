@@ -9,7 +9,7 @@ window.PRODUCTS = [
     id: 'sn1', name: 'ASICS Gel-1130 Cream', cat: 'shoes', sub: 'Sneakers', season: null,
     price: 500, old: null, badge: null,
     img: 'assets/img/sn1-1.jpg',
-    gal: ['assets/img/sn1-1.jpg', 'assets/img/sn1-2.jpg', 'assets/img/sn1-3.jpg', 'assets/img/price/sn1-price.jpg?v=33'],
+    gal: ['assets/img/sn1-1.jpg', 'assets/img/sn1-2.jpg', 'assets/img/sn1-3.jpg', 'assets/img/price/sn1-price.jpg?v=34'],
     sizes: ['39','40','41','42'], colors: ['Cream'],
     desc: 'A cream Gel-1130 with green accents. Unisex sizing, a chunky sole and a mesh upper that holds the city.',
     fr: { name: 'ASICS Gel-1130 Crème', desc: "Une Gel-1130 crème aux accents verts. Tailles mixtes, semelle épaisse et tige en mesh qui tient la ville." },
@@ -19,7 +19,7 @@ window.PRODUCTS = [
     id: 'sn2', name: 'ASICS Runner Blue', cat: 'shoes', sub: 'Sneakers', season: null,
     price: 500, old: null, badge: null,
     img: 'assets/img/sn2-1.jpg',
-    gal: ['assets/img/sn2-1.jpg', 'assets/img/price/sn2-price.jpg?v=33'],
+    gal: ['assets/img/sn2-1.jpg', 'assets/img/price/sn2-price.jpg?v=34'],
     sizes: ['39','40','41','42'], colors: ['Blue'],
     desc: 'A light blue runner with pink lines and a cushioned sole. Men and women, one pair for every day.',
     fr: { name: 'ASICS Runner Bleu', desc: "Une running bleu clair aux lignes roses et semelle amortie. Homme et femme, une paire pour tous les jours." },
@@ -29,7 +29,7 @@ window.PRODUCTS = [
     id: 'sn3', name: 'ASICS Gel-NYC', cat: 'shoes', sub: 'Sneakers', season: null,
     price: 500, old: null, badge: null,
     img: 'assets/img/sn3-1.jpg',
-    gal: ['assets/img/sn3-1.jpg', 'assets/img/price/sn3-price.jpg?v=33'],
+    gal: ['assets/img/sn3-1.jpg', 'assets/img/price/sn3-price.jpg?v=34'],
     sizes: ['39','40','41','42'], colors: ['Silver','Noir'],
     desc: 'Gel-NYC in silver and black. A tech runner for every day.',
     fr: { name: 'ASICS Gel-NYC', desc: "Gel-NYC argent et noir. Une running technique pour tous les jours." },
@@ -39,7 +39,7 @@ window.PRODUCTS = [
     id: 'sn4', name: 'ASICS White Low', cat: 'shoes', sub: 'Sneakers', season: null,
     price: 500, old: null, badge: null,
     img: 'assets/img/sn4-1.jpg',
-    gal: ['assets/img/sn4-1.jpg', 'assets/img/price/sn4-price.jpg?v=33'],
+    gal: ['assets/img/sn4-1.jpg', 'assets/img/price/sn4-price.jpg?v=34'],
     sizes: ['39','40','41','42'], colors: ['White'],
     desc: 'A clean white low-top with grey panels. The quiet pair that goes with everything.',
     fr: { name: 'ASICS White Low', desc: "Une low-top blanche et propre, panneaux gris. La paire discrète qui va avec tout." },
@@ -49,7 +49,7 @@ window.PRODUCTS = [
     id: 'sn5', name: 'CHAORI Chunky White', cat: 'shoes', sub: 'Sneakers', season: null,
     price: 300, old: null, badge: null,
     img: 'assets/img/sn5-1.jpg',
-    gal: ['assets/img/sn5-1.jpg', 'assets/img/sn5-2.jpg', 'assets/img/sn5-3.jpg', 'assets/img/sn5-4.jpg', 'assets/img/sn5-5.jpg', 'assets/img/price/sn5-price.jpg?v=33'],
+    gal: ['assets/img/sn5-1.jpg', 'assets/img/sn5-2.jpg', 'assets/img/sn5-3.jpg', 'assets/img/sn5-4.jpg', 'assets/img/sn5-5.jpg', 'assets/img/price/sn5-price.jpg?v=34'],
     sizes: ['42','43'], colors: ['White','Black'],
     desc: 'The CHAORI chunky sneaker in white and black. A sculpted sole and a mesh upper.',
     fr: { name: 'CHAORI Chunky Blanche', desc: "La sneaker CHAORI épaisse en blanc et noir. Semelle sculptée et tige en mesh." },
@@ -59,7 +59,7 @@ window.PRODUCTS = [
     id: 'sn6', name: 'CHAORI Chunky Sage', cat: 'shoes', sub: 'Sneakers', season: null,
     price: 300, old: null, badge: null,
     img: 'assets/img/life/sn6-hero.jpg',
-    gal: ['assets/img/life/sn6-hero.jpg', 'assets/img/life/sn6-detail.jpg', 'assets/img/sn6-1.jpg', 'assets/img/sn6-2.jpg', 'assets/img/sn6-3.jpg', 'assets/img/price/sn6-price.jpg?v=33'],
+    gal: ['assets/img/life/sn6-hero.jpg', 'assets/img/life/sn6-detail.jpg', 'assets/img/sn6-1.jpg', 'assets/img/sn6-2.jpg', 'assets/img/sn6-3.jpg', 'assets/img/price/sn6-price.jpg?v=34'],
     sizes: ['43'], colors: ['White','Sage'],
     desc: 'The CHAORI chunky sneaker in white with sage-green panels and gum accents. A sculpted sole and a mesh upper.',
     fr: { name: 'CHAORI Chunky Sauge', desc: "La sneaker CHAORI épaisse en blanc, panneaux vert sauge et touches gomme. Semelle sculptée et tige en mesh." },
@@ -277,7 +277,7 @@ window.PRODUCTS = [
   /* ---------------- COQUES ---------------- */
   {
     id: 'pc1', name: 'Rugged Case Xiaomi Redmi A5', cat: 'coques', sub: 'Coques', season: null,
-    price: 79, old: null, badge: 'new',
+    price: 35, old: null, badge: 'new',
     img: 'assets/img/pc1-1.jpg',
     gal: ['assets/img/pc1-1.jpg'],
     sizes: ['Unique'], colors: ['Grey'],
@@ -287,7 +287,7 @@ window.PRODUCTS = [
   },
   {
     id: 'pc2', name: 'Rugged Case Xiaomi Redmi K30 5G', cat: 'coques', sub: 'Coques', season: null,
-    price: 79, old: null, badge: 'new',
+    price: 35, old: null, badge: 'new',
     img: 'assets/img/pc2-1.jpg',
     gal: ['assets/img/pc2-1.jpg'],
     sizes: ['Unique'], colors: ['Noir'],
@@ -297,7 +297,7 @@ window.PRODUCTS = [
   },
   {
     id: 'pc3', name: 'Clear Case Oppo A18 / A38', cat: 'coques', sub: 'Coques', season: null,
-    price: 59, old: null, badge: 'new',
+    price: 30, old: null, badge: 'new',
     img: 'assets/img/pc3-1.jpg',
     gal: ['assets/img/pc3-1.jpg'],
     sizes: ['Unique'], colors: ['Sky'],
@@ -307,7 +307,7 @@ window.PRODUCTS = [
   },
   {
     id: 'pc4', name: 'Clear MagSafe Case iPhone 15', cat: 'coques', sub: 'Coques', season: null,
-    price: 99, old: null, badge: 'new',
+    price: 40, old: null, badge: 'new',
     img: 'assets/img/pc4-1.jpg',
     gal: ['assets/img/pc4-1.jpg'],
     sizes: ['Unique'], colors: ['Transparent'],
@@ -317,7 +317,7 @@ window.PRODUCTS = [
   },
   {
     id: 'pc5', name: 'Phone Cover Samsung Galaxy S25', cat: 'coques', sub: 'Coques', season: null,
-    price: 79, old: null, badge: 'new',
+    price: 39, old: null, badge: 'new',
     img: 'assets/img/pc5-1.jpg',
     gal: ['assets/img/pc5-1.jpg'],
     sizes: ['Unique'], colors: ['Bordeaux'],
@@ -329,7 +329,7 @@ window.PRODUCTS = [
   /* ---------------- LUNETTES ---------------- */
   {
     id: 'sg1', name: 'Guess Cat-Eye Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 169, old: null, badge: 'new',
+    price: 119, old: null, badge: 'new',
     img: 'assets/img/sg1-1.jpg',
     gal: ['assets/img/sg1-1.jpg'],
     sizes: ['Unique'], colors: ['Tortoise'],
@@ -339,7 +339,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg2', name: 'Chanel Square Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 169, old: null, badge: 'new',
+    price: 119, old: null, badge: 'new',
     img: 'assets/img/sg2-1.jpg',
     gal: ['assets/img/sg2-1.jpg'],
     sizes: ['Unique'], colors: ['Gold'],
@@ -349,7 +349,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg3', name: 'Coach Cat-Eye Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 169, old: null, badge: 'new',
+    price: 119, old: null, badge: 'new',
     img: 'assets/img/sg3-1.jpg',
     gal: ['assets/img/sg3-1.jpg'],
     sizes: ['Unique'], colors: ['Noir'],
@@ -359,7 +359,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg4', name: 'Quay Big Time Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 149, old: null, badge: 'new',
+    price: 109, old: null, badge: 'new',
     img: 'assets/img/sg4-1.jpg',
     gal: ['assets/img/sg4-1.jpg'],
     sizes: ['Unique'], colors: ['RoseGold'],
@@ -369,7 +369,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg5', name: 'Solediva Rhinestone Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 149, old: null, badge: 'new',
+    price: 109, old: null, badge: 'new',
     img: 'assets/img/sg5-1.jpg',
     gal: ['assets/img/sg5-1.jpg'],
     sizes: ['Unique'], colors: ['Noir','Purple'],
@@ -379,7 +379,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg6', name: 'Moscot Square Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 139, old: null, badge: 'new',
+    price: 99, old: null, badge: 'new',
     img: 'assets/img/sg6-1.jpg',
     gal: ['assets/img/sg6-1.jpg'],
     sizes: ['Unique'], colors: ['Navy','Amber'],
@@ -389,7 +389,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg7', name: 'Rectangle Sunglasses Gold & Green', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 149, old: null, badge: 'new',
+    price: 109, old: null, badge: 'new',
     img: 'assets/img/sg7-1.jpg',
     gal: ['assets/img/sg7-1.jpg'],
     sizes: ['Unique'], colors: ['Gold','Green'],
@@ -399,7 +399,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg8', name: 'Gucci Rectangle Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 169, old: null, badge: 'new',
+    price: 119, old: null, badge: 'new',
     img: 'assets/img/sg8-1.jpg',
     gal: ['assets/img/sg8-1.jpg'],
     sizes: ['Unique'], colors: ['Noir'],
@@ -409,7 +409,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg9', name: 'Ray-Ban Clubmaster', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 169, old: null, badge: 'new',
+    price: 119, old: null, badge: 'new',
     img: 'assets/img/sg9-1.jpg',
     gal: ['assets/img/sg9-1.jpg'],
     sizes: ['Unique'], colors: ['Noir','Gold'],
@@ -419,7 +419,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg10', name: 'Polarized Square Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 129, old: null, badge: 'new',
+    price: 89, old: null, badge: 'new',
     img: 'assets/img/sg10-1.jpg',
     gal: ['assets/img/sg10-1.jpg'],
     sizes: ['Unique'], colors: ['Noir'],
@@ -429,7 +429,7 @@ window.PRODUCTS = [
   },
   {
     id: 'sg11', name: 'Calvin Klein Sunglasses', cat: 'lunettes', sub: 'Lunettes', season: null,
-    price: 169, old: null, badge: 'new',
+    price: 119, old: null, badge: 'new',
     img: 'assets/img/sg11-1.jpg',
     gal: ['assets/img/sg11-1.jpg'],
     sizes: ['Unique'], colors: ['Noir','Brown'],
@@ -441,7 +441,7 @@ window.PRODUCTS = [
   /* ---------------- CASQUETTES ---------------- */
   {
     id: 'cp1', name: 'Chicago Snapback Cap', cat: 'casquettes', sub: 'Casquettes', season: null,
-    price: 119, old: null, badge: 'new',
+    price: 75, old: null, badge: 'new',
     img: 'assets/img/cp1-1.jpg',
     gal: ['assets/img/cp1-1.jpg'],
     sizes: ['Unique'], colors: ['Green','Cream'],
@@ -451,7 +451,7 @@ window.PRODUCTS = [
   },
   {
     id: 'cp2', name: 'YETI Prost! Flat Brim Cap', cat: 'casquettes', sub: 'Casquettes', season: null,
-    price: 129, old: null, badge: 'new',
+    price: 79, old: null, badge: 'new',
     img: 'assets/img/cp2-1.jpg',
     gal: ['assets/img/cp2-1.jpg'],
     sizes: ['Unique'], colors: ['Camel'],
@@ -461,7 +461,7 @@ window.PRODUCTS = [
   },
   {
     id: 'cp3', name: 'Adidas Trefoil Cap', cat: 'casquettes', sub: 'Casquettes', season: null,
-    price: 129, old: null, badge: 'new',
+    price: 79, old: null, badge: 'new',
     img: 'assets/img/cp3-1.jpg',
     gal: ['assets/img/cp3-1.jpg'],
     sizes: ['Unique'], colors: ['Yellow'],
@@ -471,7 +471,7 @@ window.PRODUCTS = [
   },
   {
     id: 'cp4', name: 'Nike DRI-FIT Cap', cat: 'casquettes', sub: 'Casquettes', season: null,
-    price: 129, old: null, badge: 'new',
+    price: 79, old: null, badge: 'new',
     img: 'assets/img/cp4-1.jpg',
     gal: ['assets/img/cp4-1.jpg'],
     sizes: ['Unique'], colors: ['Sage'],
@@ -481,7 +481,7 @@ window.PRODUCTS = [
   },
   {
     id: 'cp5', name: 'NY Yankees 9FIFTY Snapback', cat: 'casquettes', sub: 'Casquettes', season: null,
-    price: 119, old: null, badge: 'new',
+    price: 75, old: null, badge: 'new',
     img: 'assets/img/cp5-1.jpg',
     gal: ['assets/img/cp5-1.jpg'],
     sizes: ['Unique'], colors: ['Navy'],
@@ -491,7 +491,7 @@ window.PRODUCTS = [
   },
   {
     id: 'cp6', name: 'Space Print Bucket Hat', cat: 'casquettes', sub: 'Casquettes', season: null,
-    price: 89, old: null, badge: 'new',
+    price: 70, old: null, badge: 'new',
     img: 'assets/img/cp6-1.jpg',
     gal: ['assets/img/cp6-1.jpg'],
     sizes: ['Unique'], colors: ['White'],
@@ -501,7 +501,7 @@ window.PRODUCTS = [
   },
   {
     id: 'cp7', name: 'LA Dodgers Fitted Cap', cat: 'casquettes', sub: 'Casquettes', season: null,
-    price: 129, old: null, badge: 'new',
+    price: 79, old: null, badge: 'new',
     img: 'assets/img/cp7-1.jpg',
     gal: ['assets/img/cp7-1.jpg'],
     sizes: ['Unique'], colors: ['Blue'],

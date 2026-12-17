@@ -103,7 +103,7 @@ section{position:relative}
 
 .nav{display:flex;align-items:center;gap:clamp(10px,1.15vw,22px)}
 .nav a{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);
-  position:relative;padding:6px 0;transition:color .3s}
+  position:relative;padding:6px 0;transition:color .3s;white-space:nowrap}
 .nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--silver);transition:width .4s var(--ease)}
 .nav a:hover,.nav a.active{color:#fff}
 .nav a:hover::after,.nav a.active::after{width:100%}
@@ -540,8 +540,8 @@ html[dir="rtl"] .review-panel{margin-left:0}
   .pgrid{grid-template-columns:repeat(3,1fr)}
   .testi-grid{grid-template-columns:repeat(2,1fr)}
   .f-grid{grid-template-columns:1.4fr 1fr 1fr}
-  .nav{gap:14px}
-  .nav a{font-size:.62rem;letter-spacing:.18em}
+  .nav{gap:10px}
+  .nav a{font-size:.58rem;letter-spacing:.1em}
 }
 @media (max-width:1024px){
   .hero-in{grid-template-columns:1fr}
