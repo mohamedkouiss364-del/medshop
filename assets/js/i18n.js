@@ -119,9 +119,16 @@
       "freeShipNote": "Livraison offerte partout au Maroc · Paiement à la livraison",
       "secureNote": "Livraison offerte · Paiement à la livraison",
       "sizeGuide": "Guide des tailles",
-      "cityPick": "Choisir une ville",
-      "citySearch": "Rechercher une ville…",
-      "cities": "villes",
+      "cityPick": "Choisir une ville ou commune",
+      "citySearch": "Rechercher une ville ou commune…",
+      "cities": "communes",
+      "cityAll": "Toutes",
+      "cityUrban": "Ville",
+      "cityRural": "Commune rurale",
+      "cityUrbanP": "villes",
+      "cityRuralP": "communes rurales",
+      "cityMore": "Afficher plus",
+      "cityNone": "Aucune commune trouvée",
       "langLabel": "Langue"
     },
     "wa": {
@@ -400,7 +407,7 @@
       "address2": "Complément d'adresse (optionnel)",
       "notes": "Notes (optionnel)",
       "notesPh": "Ex. : appelez-moi après 18h",
-      "city": "Ville *",
+      "city": "Ville / Commune *",
       "zip": "Code postal",
       "country": "Pays",
       "next": "Continuer",
@@ -507,6 +514,7 @@
       "addr": "Hay Diour Jamâa, Rabat — Maroc<br>Lun–Sam · 9h — 20h<br><a href=\"https://maps.google.com/?q=Hay+Diour+Jam%C3%A2a+Rabat+Morocco\" target=\"_blank\" rel=\"noopener\">Voir sur Google Maps</a>",
       "service": "Service client",
       "serviceBody": "<a href=\"tel:+212658905255\">+212 658 905 255</a> · <a href=\"https://wa.me/212658905255\" target=\"_blank\" rel=\"noopener\">WhatsApp</a><br><a href=\"tel:+212656222260\">+212 656 222 260</a> · <a href=\"https://wa.me/212656222260\" target=\"_blank\" rel=\"noopener\">WhatsApp</a><br>Lun–Sam · 9h–20h.",
+      "socialTitle": "Réseaux sociaux",
       "imgAlt": "Boutique MEDSHOP"
     },
     "ab": {
@@ -590,6 +598,7 @@
     },
     "legal": {
       "crumb": "Informations",
+      "cityData": "Liste des villes et communes : Haut-Commissariat au Plan (HCP), RGPH 2024 — via le jeu de données ouvert morocco-communes (CC BY 4.0).",
       "privacy": {
         "title": "Politique de confidentialité",
         "body": "<p>MEDSHOP collecte les données nécessaires au traitement de vos commandes : nom, téléphone, adresse de livraison et contenu de la commande.</p><h2>Vos données</h2><p>Elles sont enregistrées dans une base de données en ligne et ne sont jamais revendues. Pour demander leur correction ou leur suppression, contactez-nous sur WhatsApp au +212 658 905 255.</p><h2>Stockage local</h2><p>Le panier, la langue, les favoris et les avis rédigés sur cet appareil sont enregistrés dans votre navigateur. La mesure d’audience est un compteur anonyme : aucun profil publicitaire n’est créé.</p><h2>Vos droits</h2><ul><li>Accès et rectification</li><li>Suppression</li><li>Opposition au marketing</li></ul><p>Demande via WhatsApp : +212 658 905 255 — MEDSHOP, Hay Diour Jamâa, Rabat, Maroc.</p>"
@@ -727,9 +736,16 @@
       "freeShipNote": "Free delivery across Morocco · Cash on delivery",
       "secureNote": "Free delivery · Cash on delivery",
       "sizeGuide": "Size guide",
-      "cityPick": "Choose a city",
-      "citySearch": "Search a city…",
-      "cities": "cities",
+      "cityPick": "Choose a city or commune",
+      "citySearch": "Search a city or commune…",
+      "cities": "communes",
+      "cityAll": "All",
+      "cityUrban": "City",
+      "cityRural": "Rural commune",
+      "cityUrbanP": "cities",
+      "cityRuralP": "rural communes",
+      "cityMore": "Show more",
+      "cityNone": "No commune found",
       "langLabel": "Language"
     },
     "wa": {
@@ -1008,7 +1024,7 @@
       "address2": "Address line 2 (optional)",
       "notes": "Notes (optional)",
       "notesPh": "E.g. call me after 6pm",
-      "city": "City *",
+      "city": "City / Commune *",
       "zip": "Postcode",
       "country": "Country",
       "next": "Continue",
@@ -1115,6 +1131,7 @@
       "addr": "Hay Diour Jamâa, Rabat — Morocco<br>Mon–Sat · 9am — 8pm<br><a href=\"https://maps.google.com/?q=Hay+Diour+Jam%C3%A2a+Rabat+Morocco\" target=\"_blank\" rel=\"noopener\">View on Google Maps</a>",
       "service": "Customer service",
       "serviceBody": "<a href=\"tel:+212658905255\">+212 658 905 255</a> · <a href=\"https://wa.me/212658905255\" target=\"_blank\" rel=\"noopener\">WhatsApp</a><br><a href=\"tel:+212656222260\">+212 656 222 260</a> · <a href=\"https://wa.me/212656222260\" target=\"_blank\" rel=\"noopener\">WhatsApp</a><br>Mon–Sat · 9am–8pm.",
+      "socialTitle": "Social media",
       "imgAlt": "MEDSHOP store"
     },
     "ab": {
@@ -1198,6 +1215,7 @@
     },
     "legal": {
       "crumb": "Information",
+      "cityData": "List of cities and communes: Haut-Commissariat au Plan (HCP), RGPH 2024 — via the open dataset morocco-communes (CC BY 4.0).",
       "privacy": {
         "title": "Privacy policy",
         "body": "<p>MEDSHOP collects the data needed to process your orders: name, phone, delivery address and order contents.</p><h2>Your data</h2><p>It is stored in an online database and is never resold. To request correction or deletion, contact us on WhatsApp at +212 658 905 255.</p><h2>Local storage</h2><p>The cart, language, favourites and reviews written on this device are stored in your browser. Audience measurement is an anonymous counter: no advertising profile is created.</p><h2>Your rights</h2><ul><li>Access and rectification</li><li>Deletion</li><li>Opt-out of marketing</li></ul><p>Requests via WhatsApp: +212 658 905 255 — MEDSHOP, Hay Diour Jamâa, Rabat, Morocco.</p>"
@@ -1335,9 +1353,16 @@
       "freeShipNote": "توصيل مجاني في كل المغرب · الدفع عند الاستلام",
       "secureNote": "توصيل مجاني · الدفع عند الاستلام",
       "sizeGuide": "دليل المقاسات",
-      "cityPick": "اختر مدينة",
-      "citySearch": "ابحث عن مدينة…",
-      "cities": "مدينة",
+      "cityPick": "اختر مدينة أو جماعة",
+      "citySearch": "ابحث عن مدينة أو جماعة…",
+      "cities": "جماعة",
+      "cityAll": "الكل",
+      "cityUrban": "مدينة",
+      "cityRural": "جماعة قروية",
+      "cityUrbanP": "مدينة",
+      "cityRuralP": "جماعة قروية",
+      "cityMore": "عرض المزيد",
+      "cityNone": "لم يتم العثور على أي جماعة",
       "langLabel": "اللغة"
     },
     "wa": {
@@ -1616,7 +1641,7 @@
       "address2": "تكملة العنوان (اختياري)",
       "notes": "ملاحظات (اختياري)",
       "notesPh": "مثال: عيّطو ليا من بعد 6",
-      "city": "المدينة *",
+      "city": "المدينة / الجماعة *",
       "zip": "الرمز البريدي",
       "country": "البلد",
       "next": "المتابعة",
@@ -1723,6 +1748,7 @@
       "addr": "حي ديور الجامع، الرباط — المغرب<br>الاثنين–السبت · 9ص — 8م<br><a href=\"https://maps.google.com/?q=Hay+Diour+Jam%C3%A2a+Rabat+Morocco\" target=\"_blank\" rel=\"noopener\">شاهد على Google Maps</a>",
       "service": "خدمة العملاء",
       "serviceBody": "<a href=\"tel:+212658905255\">+212 658 905 255</a> · <a href=\"https://wa.me/212658905255\" target=\"_blank\" rel=\"noopener\">واتساب</a><br><a href=\"tel:+212656222260\">+212 656 222 260</a> · <a href=\"https://wa.me/212656222260\" target=\"_blank\" rel=\"noopener\">واتساب</a><br>الاثنين–السبت · 9ص–8م.",
+      "socialTitle": "مواقع التواصل الاجتماعي",
       "imgAlt": "متجر MEDSHOP"
     },
     "ab": {
@@ -1806,6 +1832,7 @@
     },
     "legal": {
       "crumb": "معلومات",
+      "cityData": "لائحة المدن والجماعات: المندوبية السامية للتخطيط (HCP)، الإحصاء العام 2024 — عبر مجموعة البيانات المفتوحة morocco-communes (رخصة CC BY 4.0).",
       "privacy": {
         "title": "سياسة الخصوصية",
         "body": "<p>تجمع MEDSHOP البيانات اللازمة لمعالجة طلباتك: الاسم، الهاتف، عنوان التوصيل ومحتوى الطلب.</p><h2>بياناتك</h2><p>تُحفظ في قاعدة بيانات على الإنترنت ولا تُباع أبداً. لطلب تصحيحها أو حذفها، تواصل معنا عبر واتساب على +212 658 905 255.</p><h2>التخزين المحلي</h2><p>تُحفظ السلة واللغة والمفضلة والآراء المكتوبة على هذا الجهاز في متصفحك. قياس الجمهور عدّاد مجهول فقط: لا يُنشأ أي ملف إعلاني.</p><h2>حقوقك</h2><ul><li>الاطلاع والتصحيح</li><li>الحذف</li><li>الاعتراض على التسويق</li></ul><p>الطلبات عبر واتساب: +212 658 905 255 — MEDSHOP، حي ديور الجامع، الرباط، المغرب.</p>"
