@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="MEDSHOP — Concept Store">
+  <rect x="40" y="50" width="200" height="200" rx="44" fill="#050505"/>
+  <rect x="42.5" y="52.5" width="195" height="195" rx="41.5" fill="none" stroke="#C0C0C0" stroke-opacity=".38" stroke-width="1.5"/>
+  <path d="M83.75 206.25V93.75h28.125L140 131.25v50l-28.125-37.5v62.5H83.75Z" fill="#FFFFFF"/>
+  <path d="M140 131.25 168.125 93.75h28.125v112.5h-28.125v-62.5L140 181.25v-50Z" fill="#C0C0C0"/>
+  <text x="292" y="164" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="74" font-weight="700" letter-spacing="7" fill="#FFFFFF">MEDSHOP</text>
+  <text x="296" y="207" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="600" letter-spacing="9" fill="#C0C0C0">CONCEPT STORE</text>
+</svg>
