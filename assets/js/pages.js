@@ -911,7 +911,6 @@
       if (btn) { btn.disabled = true; btn.textContent = T('co.sending'); }
 
       /* Notification immédiate, indépendante de la base. */
-      if (window.NOTIFY) window.NOTIFY.order(order);
       if (window.TRACK) window.TRACK.event('checkout_submit', { no: no });
 
       function saveOrder(left) {
@@ -1134,7 +1133,6 @@
       };
       var btn = f.querySelector('button[type="submit"]');
       if (btn) btn.disabled = true;
-      if (window.NOTIFY) window.NOTIFY.request(req);
 
       var saving = window.DB ? window.DB.addRequest(req) : Promise.reject(new Error('NO_DB'));
       saving.then(function () {
@@ -1279,7 +1277,6 @@
       };
       var btn = f.querySelector('button.btn');
       if (btn) btn.disabled = true;
-      if (window.NOTIFY) window.NOTIFY.contact(msg);
       var saving = window.DB ? window.DB.addRequest(msg) : Promise.reject(new Error('NO_DB'));
       saving.then(function () {
         var list = [];

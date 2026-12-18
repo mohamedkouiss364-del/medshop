@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-8-plus.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-se.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="assets/brand/splash/ipad-pro.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="stylesheet" href="assets/css/style.css?v=35">
+<link rel="stylesheet" href="assets/css/style.css?v=36">
 <style>
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 90% at 50% 0%,#0B2345 0%,#071B3A 38%,#050505 100%);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
@@ -158,9 +158,8 @@
     .addr b{min-width:56px}
   }
 </style>
-<script src="assets/js/stats.js?v=35"></script>
-<script src="assets/js/db.js?v=35"></script>
-<script src="assets/js/notify.js?v=35"></script>
+<script src="assets/js/stats.js?v=36"></script>
+<script src="assets/js/db.js?v=36"></script>
 </head>
 <body>
 
@@ -317,15 +316,8 @@
           <button type="button" class="mini-btn" id="bg-mode" hidden data-t="bgOn">تشغيل وضع الخلفية</button>
           <span class="notif-state" id="notif-state"></span>
         </div>
-        <p class="notif-state" id="bg-state" style="margin:.2rem 0 .8rem"></p>
-        <p data-t="ntfyText">باش يصلك تنبيه حتى والتطبيق مسدود، ثبت تطبيق ntfy المجاني واشترك في الموضوع:</p>
-        <div class="topic-row">
-          <code id="ntfy-topic">…</code>
-          <button type="button" class="mini-btn" id="copy-topic" data-t="copyTopic">نسخ الموضوع</button>
-          <a id="ntfy-install" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener" data-t="installNtfy">ثبت ntfy</a>
-          <a id="ntfy-link" href="#" target="_blank" rel="noopener" data-t="openNtfy">فتح ntfy</a>
-          <button type="button" class="mini-btn" id="test-notify" data-t="testNotify">تجربة الإشعار</button>
-        </div>
+        <p class="notif-state" id="bg-state" style="margin:.2rem 0 .5rem"></p>
+        <p class="muted" data-t="alertsNote" style="margin:0;font-size:.78rem;line-height:1.8"></p>
       </div>
     </section>
   </div>
@@ -391,17 +383,15 @@
       requestsTitle: 'الطلبات والرسائل', requestsSub: 'طلبات المنتجات ورسائل صفحة الاتصال.',
       visitorsTitle: 'الزوار', visitorsSub: 'آخر الأجهزة التي دخلت الموقع — بلا أسماء.',
       clearVisitors: 'مسح الزوار', visitorsCount: '{n} زائر',
-      alertsTitle: 'إشعارات الهاتف', alertsSub: 'تنبيه فوري عند كل طلب جديد.',
+      alertsTitle: 'إشعارات الطلبات', alertsSub: 'تنبيه فالتطبيق مع صوت عند كل طلب جديد، طالما هاد الصفحة محلولة.',
       notifEnable: 'تفعيل الإشعارات', notifOn: 'الإشعارات مفعّلة على هذا الجهاز ✓',
       bgOn: 'تشغيل وضع الخلفية', bgOff: 'إيقاف وضع الخلفية',
-      bgActive: 'وضع الخلفية نشط — الطلبات كتتحدث كل ثانية. باش يوصلك تنبيه والتطبيق مسدود تماماً، استعمل ntfy.',
-      bgUnsupported: 'وضع الخلفية ما مدعومش فهاد المتصفح — استعمل ntfy.',
-      installNtfy: 'ثبّت ntfy',
+      bgActive: 'وضع الخلفية نشط — الطلبات كتتحدث كل ثانية والتنبيه كيبقى خدام.',
+      bgUnsupported: 'وضع الخلفية ما مدعومش فهاد المتصفح.',
+      alertsNote: 'باش توصلك التنبيهات: خلي هاد الصفحة محلولة، ولا ثبّت التطبيق. الإشعارات فاش كيكون التطبيق مسدود كتعتمد على المتصفح وقد ما توصلش فبعض الأجهزة.',
       notifDenied: 'الإشعارات ممنوعة — فعّلها من إعدادات المتصفح.',
-      notifUnsupported: 'هذا المتصفح لا يدعم إشعارات التطبيق — استعمل تطبيق ntfy.',
+      notifUnsupported: 'هذا المتصفح لا يدعم إشعارات التطبيق.',
       notifIosHint: 'على الأيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً، ثم فعّل الإشعارات.',
-      ntfyText: 'باش يصلك تنبيه حتى والتطبيق مسدود: ① ثبت تطبيق ntfy المجاني ② اضغط «فتح ntfy» ③ اضغط Subscribe فهاد الموضوع:',
-      copyTopic: 'نسخ الموضوع', copied: 'تم النسخ', openNtfy: 'فتح ntfy', testNotify: 'تجربة الإشعار',
       noOrders: 'لا توجد طلبات بعد. أول طلب جديد سيظهر هنا مباشرة.',
       noRequests: 'لا توجد طلبات منتجات بعد.',
       noVisitors: 'لا يوجد زوار مسجلون بعد.',
@@ -450,17 +440,15 @@
       requestsTitle: 'Demandes & messages', requestsSub: 'Demandes de produit et messages du formulaire de contact.',
       visitorsTitle: 'Visiteurs', visitorsSub: 'Derniers appareils — sans noms.',
       clearVisitors: 'Effacer', visitorsCount: '{n} visiteurs',
-      alertsTitle: 'Notifications', alertsSub: 'Alerte à chaque nouvelle commande.',
+      alertsTitle: 'Notifications', alertsSub: 'Alerte dans l’app avec son à chaque nouvelle commande, tant que cette page reste ouverte.',
       notifEnable: 'Activer les notifications', notifOn: 'Notifications activées sur cet appareil ✓',
       bgOn: 'Activer le mode arrière-plan', bgOff: 'Arrêter le mode arrière-plan',
-      bgActive: 'Mode arrière-plan actif — les commandes se mettent à jour chaque seconde. Pour une alerte app totalement fermée, utilisez ntfy.',
-      bgUnsupported: 'Le mode arrière-plan n’est pas pris en charge par ce navigateur — utilisez ntfy.',
-      installNtfy: 'Installer ntfy',
+      bgActive: 'Mode arrière-plan actif — les commandes se mettent à jour chaque seconde et l’alerte reste active.',
+      bgUnsupported: 'Le mode arrière-plan n’est pas pris en charge par ce navigateur.',
+      alertsNote: 'Pour recevoir les alertes : gardez cette page ouverte, ou installez l’application. Les notifications app fermée dépendent du navigateur et peuvent ne pas arriver sur certains appareils.',
       notifDenied: 'Notifications bloquées — autorisez-les dans le navigateur.',
-      notifUnsupported: 'Ce navigateur ne gère pas les notifications — utilisez l’app ntfy.',
+      notifUnsupported: 'Ce navigateur ne gère pas les notifications.',
       notifIosHint: 'Sur iPhone : installez d’abord l’app sur l’écran d’accueil, puis activez.',
-      ntfyText: 'Pour être alerté même app fermée : ① installez l’app gratuite ntfy ② ouvrez « Ouvrir ntfy » ③ appuyez sur Subscribe dans ce sujet :',
-      copyTopic: 'Copier', copied: 'Copié', openNtfy: 'Ouvrir ntfy', testNotify: 'Tester',
       noOrders: 'Aucune commande pour le moment. La prochaine apparaîtra ici.',
       noRequests: 'Aucune demande de produit.',
       noVisitors: 'Aucun visiteur enregistré.',
@@ -509,17 +497,15 @@
       requestsTitle: 'Requests & messages', requestsSub: 'Product requests and contact-form messages.',
       visitorsTitle: 'Visitors', visitorsSub: 'Latest devices — no names.',
       clearVisitors: 'Clear', visitorsCount: '{n} visitors',
-      alertsTitle: 'Notifications', alertsSub: 'Alert on every new order.',
+      alertsTitle: 'Order alerts', alertsSub: 'In-app alert with sound on every new order, while this page stays open.',
       notifEnable: 'Enable notifications', notifOn: 'Notifications enabled on this device ✓',
       bgOn: 'Turn on background mode', bgOff: 'Turn off background mode',
-      bgActive: 'Background mode is on — orders refresh every second. For alerts when the app is fully closed, use ntfy.',
-      bgUnsupported: 'Background mode is not supported by this browser — use ntfy.',
-      installNtfy: 'Install ntfy',
+      bgActive: 'Background mode is on — orders refresh every second and the alert stays active.',
+      bgUnsupported: 'Background mode is not supported by this browser.',
+      alertsNote: 'To get alerts: keep this page open, or install the app. Notifications with the app closed depend on the browser and may not arrive on some devices.',
       notifDenied: 'Notifications blocked — allow them in the browser.',
-      notifUnsupported: 'This browser cannot show app notifications — use the ntfy app.',
+      notifUnsupported: 'This browser cannot show app notifications.',
       notifIosHint: 'On iPhone: install the app to the home screen first, then enable.',
-      ntfyText: 'To get alerts even when the app is closed: ① install the free ntfy app ② open “Open ntfy” ③ tap Subscribe on this topic:',
-      copyTopic: 'Copy', copied: 'Copied', openNtfy: 'Open ntfy', testNotify: 'Test',
       noOrders: 'No orders yet. The next one will appear here instantly.',
       noRequests: 'No product requests yet.',
       noVisitors: 'No visitors recorded yet.',
@@ -1311,32 +1297,6 @@
       visitors = [];
       renderVisitors();
     }).catch(function () { alert(t('clearFail')); });
-  });
-
-  if (window.NOTIFY) {
-    document.getElementById('ntfy-topic').textContent = window.NOTIFY.topic;
-    document.getElementById('ntfy-link').href = window.NOTIFY.url;
-    var ntfyInstall = document.getElementById('ntfy-install');
-    if (ntfyInstall && !isIOS) {
-      ntfyInstall.href = 'https://play.google.com/store/apps/details?id=io.heckel.ntfy';
-    }
-  }
-  document.getElementById('copy-topic').addEventListener('click', function () {
-    var text = window.NOTIFY ? window.NOTIFY.topic : document.getElementById('ntfy-topic').textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        var b = document.getElementById('copy-topic');
-        b.textContent = t('copied');
-        setTimeout(function () { b.textContent = t('copyTopic'); }, 1800);
-      }).catch(function () {});
-    }
-  });
-  document.getElementById('test-notify').addEventListener('click', function () {
-    if (!window.NOTIFY) return;
-    window.NOTIFY.test();
-    var btn = this;
-    btn.textContent = '…';
-    setTimeout(function () { btn.textContent = t('testNotify'); }, 1800);
   });
 
   if (installBtn && !isStandalone) installBtn.hidden = false;
