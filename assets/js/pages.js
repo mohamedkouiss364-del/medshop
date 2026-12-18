@@ -50,7 +50,7 @@
     '</div>';
   }
 
-  var heroImages = ['assets/img/sn1-1.jpg', 'assets/img/ts4-1.jpg', 'assets/img/fe4-1.jpg'];
+  var heroImages = ['assets/img/sn1-1.webp', 'assets/img/ts4-1.webp', 'assets/img/fe4-1.webp'];
 
   /* =========================================================
      HOME
@@ -383,7 +383,7 @@
     var priceTxt = window.money(p.price);
     var shareTitle = lname + ' — ' + priceTxt + ' | MEDSHOP';
     var shareDesc = ldesc + ' ' + priceTxt + ' · ' + T('common.freeShipNote');
-    var shareImg = siteRoot() + p.img.replace(/^\.\//, '');
+    var shareImg = siteRoot() + p.img.replace(/^\.\//, '').replace(/\.webp(\?.*)?$/i, '.jpg$1');
     var shareURL = siteRoot() + 'p/' + p.id + '.html';
 
     document.title = shareTitle;
@@ -427,7 +427,7 @@
     function isPromo(src) {
       src = String(src || '');
       return src.indexOf('assets/img/price/') !== -1 || src.indexOf('assets/img/life/') !== -1 ||
-        /assets\/img\/(pc|sg|cp|au)\d+-1\.jpg/.test(src);
+        /assets\/img\/(pc|sg|cp|au)\d+-1\.webp/.test(src);
     }
 
     root.innerHTML =

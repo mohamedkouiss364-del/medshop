@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-8-plus.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-se.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="assets/brand/splash/ipad-pro.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="stylesheet" href="assets/css/style.css?v=37">
+<link rel="stylesheet" href="assets/css/style.css?v=38">
 <style>
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 90% at 50% 0%,#0B2345 0%,#071B3A 38%,#050505 100%);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
@@ -158,7 +158,7 @@
     .addr b{min-width:56px}
   }
 </style>
-<script src="assets/js/db.js?v=37"></script>
+<script src="assets/js/db.js?v=38"></script>
 </head>
 <body>
 
@@ -334,8 +334,35 @@
 (function () {
   'use strict';
 
-  var PIN = '2727';
+  /* Code d'acces verifie par PBKDF2-SHA256 (WebCrypto) : plus de PIN en clair dans le source. */
+  var PIN_SALT = '75a3b7f891d200297d9c92635b145896';
+  var PIN_HASH = 'a83203dbf35573cf41c0f4cb372a6fade0b7007829125eb4ce3c3aa30e3f022e';
+  var PIN_ITER = 150000;
   var PIN_MAX = 5, PIN_LOCK_MS = 60000;
+  function pinHexToBytes(h) {
+    var a = new Uint8Array(h.length / 2);
+    for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16);
+    return a;
+  }
+  function pinSafeEq(a, b) {
+    if (a.length !== b.length) return false;
+    var d = 0;
+    for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return d === 0;
+  }
+  function verifyPin(val) {
+    if (!val || !(window.crypto && window.crypto.subtle && window.TextEncoder)) return Promise.resolve(false);
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(val), 'PBKDF2', false, ['deriveBits'])
+      .then(function (key) {
+        return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: pinHexToBytes(PIN_SALT), iterations: PIN_ITER, hash: 'SHA-256' }, key, 256);
+      })
+      .then(function (bits) {
+        var a = new Uint8Array(bits), hex = '';
+        for (var i = 0; i < a.length; i++) hex += ('0' + a[i].toString(16)).slice(-2);
+        return pinSafeEq(hex, PIN_HASH);
+      })
+      .catch(function () { return false; });
+  }
   var pinFails = 0, pinLockUntil = 0;
   try {
     pinFails = parseInt(localStorage.getItem('ms_pin_fails') || '0', 10) || 0;
@@ -1175,31 +1202,37 @@
     if (bgWanted) { ensureAudio(); startSilent(); requestWake(); }
   }
 
+  var pinBusy = false;
   pinForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (pinBusy) return;
     var left = pinLockLeft();
     if (left > 0) {
       pinErr.textContent = t('pinLocked', { s: left });
       return;
     }
-    if (pinInput.value.trim() === PIN) {
-      pinFails = 0; pinLockUntil = 0; savePinState();
-      try { sessionStorage.setItem('ms_admin', '1'); } catch (err) {}
-      showDash();
-    } else {
-      pinFails++;
-      if (pinFails >= PIN_MAX) {
-        pinFails = 0;
-        pinLockUntil = Date.now() + PIN_LOCK_MS;
-        savePinState();
-        pinErr.textContent = t('pinLocked', { s: Math.ceil(PIN_LOCK_MS / 1000) });
+    pinBusy = true;
+    verifyPin(pinInput.value.trim()).then(function (ok) {
+      pinBusy = false;
+      if (ok) {
+        pinFails = 0; pinLockUntil = 0; savePinState();
+        try { sessionStorage.setItem('ms_admin', '1'); } catch (err) {}
+        showDash();
       } else {
-        savePinState();
-        pinErr.textContent = t('pinErr');
+        pinFails++;
+        if (pinFails >= PIN_MAX) {
+          pinFails = 0;
+          pinLockUntil = Date.now() + PIN_LOCK_MS;
+          savePinState();
+          pinErr.textContent = t('pinLocked', { s: Math.ceil(PIN_LOCK_MS / 1000) });
+        } else {
+          savePinState();
+          pinErr.textContent = t('pinErr');
+        }
+        pinInput.value = '';
+        pinInput.focus();
       }
-      pinInput.value = '';
-      pinInput.focus();
-    }
+    });
   });
 
   var csvBtn = document.getElementById('orders-csv');

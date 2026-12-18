@@ -1,7 +1,7 @@
 /* MEDSHOP — service worker (PWA store + admin) */
 'use strict';
 
-var CACHE = 'medshop-app-v37';
+var CACHE = 'medshop-app-v38';
 var CORE = [
   './',
   './index.html',
@@ -78,14 +78,14 @@ var CORE = [
   './app.html',
   './manifest.webmanifest',
   './manifest-admin.webmanifest',
-  './assets/css/style.css?v=37',
-  './assets/js/i18n.js?v=37',
-  './assets/js/data.js?v=37',
-  './assets/js/cities.js?v=37',
-  './assets/js/db.js?v=37',
-  './assets/js/core.js?v=37',
-  './assets/js/pages.js?v=37',
-  './assets/js/track.js?v=37',
+  './assets/css/style.css?v=38',
+  './assets/js/i18n.js?v=38',
+  './assets/js/data.js?v=38',
+  './assets/js/cities.js?v=38',
+  './assets/js/db.js?v=38',
+  './assets/js/core.js?v=38',
+  './assets/js/pages.js?v=38',
+  './assets/js/track.js?v=38',
   './assets/brand/mark.svg',
   './assets/brand/favicon.svg',
   './assets/brand/logo-white.svg',
@@ -97,17 +97,17 @@ var CORE = [
   './assets/brand/admin-512.png',
   './assets/brand/admin-maskable-512.png',
   './assets/brand/admin-apple-touch-icon.png',
-  './assets/img/sn1-1.jpg',
-  './assets/img/sn6-1.jpg',
-  './assets/img/life/sn6-hero.jpg',
-  './assets/img/life/sn6-detail.jpg',
-  './assets/img/ts4-1.jpg',
-  './assets/img/vt4-1.jpg',
-  './assets/img/fe4-1.jpg',
-  './assets/img/sg2-1.jpg',
-  './assets/img/cp3-1.jpg',
-  './assets/img/pc1-1.jpg',
-  './assets/img/au3-1.jpg'
+  './assets/img/sn1-1.webp',
+  './assets/img/sn6-1.webp',
+  './assets/img/life/sn6-hero.webp',
+  './assets/img/life/sn6-detail.webp',
+  './assets/img/ts4-1.webp',
+  './assets/img/vt4-1.webp',
+  './assets/img/fe4-1.webp',
+  './assets/img/sg2-1.webp',
+  './assets/img/cp3-1.webp',
+  './assets/img/pc1-1.webp',
+  './assets/img/au3-1.webp'
 ];
 
 self.addEventListener('install', function (event) {
