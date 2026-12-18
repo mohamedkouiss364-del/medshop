@@ -1,13 +1,20 @@
 /* =========================================================
-   MEDSHOP — visiteurs anonymes (pour la console admin)
-   Aucun nom, aucun IP, aucune donnée personnelle.
+   MEDSHOP — statistiques de visite (console admin)
+   Chaque appareil envoie : type d'appareil, navigateur, langue,
+   nombre de pages, dernière page, provenance (domaine) et
+   ville/pays approximatifs déduits de l'IP via ipwho.is.
+   Aucun nom ni numéro de téléphone.
+   Tout est stocké dans le document unique « visitors » (les
+   80 derniers appareils), pour ne pas créer une entrée par
+   visiteur et rester sous la limite de la base.
    ========================================================= */
 (function () {
   'use strict';
 
   if (/admin\.html/i.test(location.pathname)) return;
 
-  var BASE = 'https://mantledb.sh/v2/medshop-rabat-7f3k9x2q/visitors/';
+  var DOC = 'https://mantledb.sh/v2/medshop-rabat-7f3k9x2q/visitors';
+  var CAP = 80;
 
   function get(k, d) {
     try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; }
@@ -60,12 +67,22 @@
   set('ms_visitor', rec);
 
   function post() {
-    fetch(BASE + encodeURIComponent(vid), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(rec),
-      keepalive: true
-    }).catch(function () {});
+    fetch(DOC + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+      .then(function (j) {
+        var list = (j && Array.isArray(j.items)) ? j.items.filter(function (v) {
+          return v && v.id && v.id !== vid;
+        }) : [];
+        list.unshift(rec);
+        if (list.length > CAP) list.length = CAP;
+        return fetch(DOC, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: list, updated: Date.now() }),
+          keepalive: true
+        });
+      })
+      .catch(function () {});
   }
 
   window.TRACK = {

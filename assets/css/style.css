@@ -85,6 +85,7 @@ section{position:relative}
 .btn-block{width:100%}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .btn-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);transition:.35s var(--ease)}
+.btn-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .btn-icon:hover{background:#fff;color:var(--ink);border-color:#fff}
 
 /* ---------- header ---------- */
@@ -126,6 +127,7 @@ section{position:relative}
 .search-box{width:min(760px,100%)}
 .search-box label{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--silver)}
 .search-field{display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--line-strong);padding:1.1rem 0;margin-top:.8rem}
+.search-field svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .search-field input{flex:1;background:none;border:0;color:#fff;font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.4rem);outline:none}
 .search-field input::placeholder{color:rgba(255,255,255,.25)}
 .search-results{margin-top:1.6rem;display:grid;gap:2px;max-height:50vh;overflow:auto}
@@ -576,7 +578,7 @@ html[dir="rtl"] .review-panel{margin-left:0}
   .pd-sticky .p b{font-size:1rem;font-weight:500}
   .pd-sticky .p small{display:block;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .pd-sticky .btn{flex:1;max-width:230px;height:46px;min-height:46px}
+  .pd-sticky .btn{flex:1;max-width:230px;height:46px;min-height:46px;padding:0 12px;font-size:.6rem;letter-spacing:.12em}
   body.locked .pd-sticky{display:none}
 }
 @media (max-width:760px){
@@ -706,6 +708,7 @@ html[dir="rtl"] .hero-scroll{letter-spacing:0}
 
 
 /* ---------- WhatsApp flottant ---------- */
+body.locked .wa-fab,body.locked .pwa-fab{display:none}
 .wa-fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:69;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#052b12;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .2s var(--ease),background .2s}
 .wa-fab:hover{transform:translateY(-2px);background:#2ee87a}
 #co-discount-row[hidden]{display:none}

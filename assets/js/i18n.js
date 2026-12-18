@@ -12,7 +12,7 @@
     "meta": {
       "home": {
         "title": "MEDSHOP — Mode & Accessoires à Rabat",
-        "desc": "Boutique à Hay Diour Jamâa, Rabat : vêtements homme et femme, sneakers, accessoires, lunettes, casquettes, coques et audio. Livraison offerte partout au Maroc, paiement à la livraison."
+        "desc": "Boutique à Hay Diour Jamâa, Rabat : vêtements, sneakers, lunettes, casquettes, coques et audio. Livraison offerte au Maroc, paiement à la livraison."
       },
       "app": {
         "title": "Installer l’app — MEDSHOP",
@@ -28,15 +28,15 @@
       },
       "cart": {
         "title": "Panier — MEDSHOP",
-        "desc": "Votre panier MEDSHOP."
+        "desc": "Votre panier MEDSHOP : articles, quantités, code promo et livraison offerte partout au Maroc."
       },
       "wish": {
         "title": "Favoris — MEDSHOP",
-        "desc": "Vos articles favoris MEDSHOP."
+        "desc": "Les articles que vous avez enregistrés sur cet appareil — disponibles à la boutique MEDSHOP, Rabat."
       },
       "checkout": {
         "title": "Commande — MEDSHOP",
-        "desc": "Finalisez votre commande MEDSHOP en quelques étapes."
+        "desc": "Finalisez votre commande MEDSHOP : livraison offerte partout au Maroc, paiement à la livraison."
       },
       "account": {
         "title": "Mes commandes — MEDSHOP",
@@ -586,8 +586,8 @@
       "sub": "Décrivez le produit que vous cherchez : taille, couleur, budget. Nous vous répondons pendant les heures d’ouverture (Lun–Sam, 9h–20h).",
       "formTitle": "Décrivez votre demande",
       "name": "Nom",
-      "email": "E-mail (optionnel)",
-      "phone": "Téléphone (optionnel)",
+      "email": "E-mail",
+      "phone": "Téléphone / WhatsApp",
       "category": "Catégorie",
       "budget": "Budget (DH)",
       "product": "Le produit recherché",
@@ -596,14 +596,16 @@
       "hint": "Aucun engagement. Réponse pendant les heures d’ouverture (Lun–Sam, 9h–20h).",
       "thanks": "Demande envoyée — nous vous répondrons pendant les heures d’ouverture.",
       "any": "Toutes catégories",
-      "saveFail": "La demande n'a pas pu être envoyée. Vérifiez votre connexion puis réessayez."
+      "saveFail": "La demande n'a pas pu être envoyée. Vérifiez votre connexion puis réessayez.",
+      "contactHint": "Téléphone/WhatsApp ou e-mail : au moins un moyen de vous répondre.",
+      "contactNeeded": "Indiquez un téléphone/WhatsApp ou un e-mail pour que nous puissions vous répondre."
     },
     "legal": {
       "crumb": "Informations",
       "cityData": "Liste des villes et communes : Haut-Commissariat au Plan (HCP), RGPH 2024 — via le jeu de données ouvert morocco-communes (CC BY 4.0).",
       "privacy": {
         "title": "Politique de confidentialité",
-        "body": "<p>MEDSHOP collecte les données nécessaires au traitement de vos commandes : nom, téléphone, adresse de livraison et contenu de la commande.</p><h2>Vos données</h2><p>Elles sont enregistrées dans une base de données en ligne et ne sont jamais revendues. Pour demander leur correction ou leur suppression, contactez-nous sur WhatsApp au +212 658 905 255.</p><h2>Stockage local</h2><p>Le panier, la langue, les favoris et les avis rédigés sur cet appareil sont enregistrés dans votre navigateur. La mesure d’audience est un compteur anonyme : aucun profil publicitaire n’est créé.</p><h2>Vos droits</h2><ul><li>Accès et rectification</li><li>Suppression</li><li>Opposition au marketing</li></ul><p>Demande via WhatsApp : +212 658 905 255 — MEDSHOP, Hay Diour Jamâa, Rabat, Maroc.</p>"
+        "body": "<p>MEDSHOP collecte les données nécessaires au traitement de vos commandes : nom, téléphone, adresse de livraison, ville et contenu de la commande.</p><h2>Où vont vos données</h2><p>Les commandes, demandes de produit et messages sont enregistrés dans une base en ligne (MantleDB). Une alerte contenant votre nom, téléphone, ville, articles et montant est envoyée au commerçant via le service de notifications ntfy.sh. Les compteurs de visites sont publics (Abacus). La ville et le pays approximatifs des visiteurs sont déduits de l’adresse IP via ipwho.is. Les polices d’écriture sont chargées depuis Google Fonts. Ces services sont hébergés hors du Maroc.</p><h2>Vos données</h2><p>Elles ne sont jamais revendues. Pour demander leur accès, leur correction ou leur suppression, contactez-nous sur WhatsApp au +212 658 905 255 avec votre numéro de commande.</p><h2>Stockage local</h2><p>Le panier, la langue, les favoris, les avis rédigés sur cet appareil et un identifiant technique de visite sont enregistrés dans votre navigateur. Les statistiques de visite enregistrent le type d’appareil, le navigateur, les pages consultées, la provenance et la ville/pays approximatifs — sans nom ni numéro de téléphone.</p><h2>Vos droits</h2><p>Conformément à la loi marocaine 09-08 relative à la protection des données personnelles, vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression.</p><p>Demande via WhatsApp : +212 658 905 255 — MEDSHOP, Hay Diour Jamâa, Rabat, Maroc.</p>"
       },
       "terms": {
         "title": "Conditions générales de vente",
@@ -631,7 +633,7 @@
     "meta": {
       "home": {
         "title": "MEDSHOP — Fashion & Accessories in Rabat",
-        "desc": "Store in Hay Diour Jamâa, Rabat: men's and women's clothing, sneakers, accessories, sunglasses, caps, phone cases and audio. Free delivery across Morocco, cash on delivery."
+        "desc": "Store in Hay Diour Jamâa, Rabat: clothing, sneakers, sunglasses, caps, phone cases and audio. Free delivery across Morocco, cash on delivery."
       },
       "app": {
         "title": "Install the app — MEDSHOP",
@@ -647,15 +649,15 @@
       },
       "cart": {
         "title": "Cart — MEDSHOP",
-        "desc": "Your MEDSHOP cart."
+        "desc": "Your MEDSHOP cart: items, quantities, promo code and free delivery across Morocco."
       },
       "wish": {
         "title": "Wishlist — MEDSHOP",
-        "desc": "Your favourite MEDSHOP items."
+        "desc": "The items you saved on this device — available at the MEDSHOP store in Rabat."
       },
       "checkout": {
         "title": "Checkout — MEDSHOP",
-        "desc": "Complete your MEDSHOP order in a few steps."
+        "desc": "Complete your MEDSHOP order: free delivery across Morocco, cash on delivery."
       },
       "account": {
         "title": "My orders — MEDSHOP",
@@ -1205,8 +1207,8 @@
       "sub": "Describe the product you are looking for: size, colour, budget. We reply during opening hours (Mon–Sat, 9am–8pm).",
       "formTitle": "Describe your request",
       "name": "Name",
-      "email": "E-mail (optional)",
-      "phone": "Phone (optional)",
+      "email": "E-mail",
+      "phone": "Phone / WhatsApp",
       "category": "Category",
       "budget": "Budget (DH)",
       "product": "The product you are looking for",
@@ -1215,14 +1217,16 @@
       "hint": "No commitment. Reply during opening hours (Mon–Sat, 9am–8pm).",
       "thanks": "Request sent — we will reply during opening hours.",
       "any": "All categories",
-      "saveFail": "Your request could not be sent. Check your connection and try again."
+      "saveFail": "Your request could not be sent. Check your connection and try again.",
+      "contactHint": "Phone/WhatsApp or email: at least one way to reply to you.",
+      "contactNeeded": "Add a phone/WhatsApp number or an email so we can reply."
     },
     "legal": {
       "crumb": "Information",
       "cityData": "List of cities and communes: Haut-Commissariat au Plan (HCP), RGPH 2024 — via the open dataset morocco-communes (CC BY 4.0).",
       "privacy": {
         "title": "Privacy policy",
-        "body": "<p>MEDSHOP collects the data needed to process your orders: name, phone, delivery address and order contents.</p><h2>Your data</h2><p>It is stored in an online database and is never resold. To request correction or deletion, contact us on WhatsApp at +212 658 905 255.</p><h2>Local storage</h2><p>The cart, language, favourites and reviews written on this device are stored in your browser. Audience measurement is an anonymous counter: no advertising profile is created.</p><h2>Your rights</h2><ul><li>Access and rectification</li><li>Deletion</li><li>Opt-out of marketing</li></ul><p>Requests via WhatsApp: +212 658 905 255 — MEDSHOP, Hay Diour Jamâa, Rabat, Morocco.</p>"
+        "body": "<p>MEDSHOP collects the data needed to process your orders: name, phone, delivery address, city and order contents.</p><h2>Where your data goes</h2><p>Orders, product requests and messages are stored in an online database (MantleDB). An alert with your name, phone, city, items and total is sent to the shop through the ntfy.sh notification service. Visit counters are public (Abacus). Visitors' approximate city and country are derived from the IP address via ipwho.is. Fonts are loaded from Google Fonts. These services are hosted outside Morocco.</p><h2>Your data</h2><p>It is never resold. To request access, correction or deletion, contact us on WhatsApp at +212 658 905 255 with your order number.</p><h2>Local storage</h2><p>The cart, language, favourites, reviews written on this device and a technical visit ID are stored in your browser. Visit statistics record device type, browser, pages viewed, referrer and approximate city/country — without name or phone number.</p><h2>Your rights</h2><p>Under Moroccan law 09-08 on the protection of personal data, you have the right to access, rectify, object and delete your data.</p><p>Requests via WhatsApp: +212 658 905 255 — MEDSHOP, Hay Diour Jamâa, Rabat, Morocco.</p>"
       },
       "terms": {
         "title": "Terms & conditions",
@@ -1250,7 +1254,7 @@
     "meta": {
       "home": {
         "title": "MEDSHOP — أزياء وإكسسوارات في الرباط",
-        "desc": "متجر في حي ديور الجامع، الرباط: ملابس رجال ونساء، أحذية رياضية، إكسسوارات، نظارات شمسية، قبعات، أغطية هواتف وصوتيات. توصيل مجاني في كل المغرب والدفع عند الاستلام."
+        "desc": "متجر في حي ديور الجامع، الرباط: ملابس، أحذية رياضية، نظارات شمسية، قبعات، أغطية هواتف وصوتيات. توصيل مجاني في كل المغرب والدفع عند الاستلام."
       },
       "app": {
         "title": "تثبيت التطبيق — MEDSHOP",
@@ -1266,15 +1270,15 @@
       },
       "cart": {
         "title": "السلة — MEDSHOP",
-        "desc": "سلة MEDSHOP الخاصة بك."
+        "desc": "سلة MEDSHOP: المنتجات، الكميات، رمز الخصم والتوصيل المجاني في كل المغرب."
       },
       "wish": {
         "title": "المفضلة — MEDSHOP",
-        "desc": "منتجات MEDSHOP المفضلة لديك."
+        "desc": "المنتجات التي حفظتها على هذا الجهاز — متوفرة في متجر MEDSHOP بالرباط."
       },
       "checkout": {
         "title": "إتمام الطلب — MEDSHOP",
-        "desc": "أكمل طلبك من MEDSHOP في خطوات قليلة."
+        "desc": "أكمل طلب MEDSHOP: توصيل مجاني في كل المغرب والدفع عند الاستلام."
       },
       "account": {
         "title": "طلباتي — MEDSHOP",
@@ -1824,8 +1828,8 @@
       "sub": "صف المنتج الذي تبحث عنه: المقاس، اللون، الميزانية. نجيبك خلال ساعات العمل (الاثنين–السبت، 9ص–8م).",
       "formTitle": "صف طلبك",
       "name": "الاسم",
-      "email": "البريد الإلكتروني (اختياري)",
-      "phone": "الهاتف (اختياري)",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف / واتساب",
       "category": "الفئة",
       "budget": "الميزانية (درهم)",
       "product": "المنتج الذي تبحث عنه",
@@ -1834,14 +1838,16 @@
       "hint": "بدون التزام. الرد خلال ساعات العمل (الاثنين–السبت، 9ص–8م).",
       "thanks": "تم إرسال الطلب — سنجيبك خلال ساعات العمل.",
       "any": "كل الفئات",
-      "saveFail": "تعذّر إرسال الطلب. تحقّق من الإنترنت وأعد المحاولة."
+      "saveFail": "تعذّر إرسال الطلب. تحقّق من الإنترنت وأعد المحاولة.",
+      "contactHint": "الهاتف/واتساب أو الإيميل: على الأقل وسيلة واحدة للرد عليك.",
+      "contactNeeded": "زيد الهاتف/واتساب أو الإيميل باش نقدرو نجاوبوك."
     },
     "legal": {
       "crumb": "معلومات",
       "cityData": "لائحة المدن والجماعات: المندوبية السامية للتخطيط (HCP)، الإحصاء العام 2024 — عبر مجموعة البيانات المفتوحة morocco-communes (رخصة CC BY 4.0).",
       "privacy": {
         "title": "سياسة الخصوصية",
-        "body": "<p>تجمع MEDSHOP البيانات اللازمة لمعالجة طلباتك: الاسم، الهاتف، عنوان التوصيل ومحتوى الطلب.</p><h2>بياناتك</h2><p>تُحفظ في قاعدة بيانات على الإنترنت ولا تُباع أبداً. لطلب تصحيحها أو حذفها، تواصل معنا عبر واتساب على +212 658 905 255.</p><h2>التخزين المحلي</h2><p>تُحفظ السلة واللغة والمفضلة والآراء المكتوبة على هذا الجهاز في متصفحك. قياس الجمهور عدّاد مجهول فقط: لا يُنشأ أي ملف إعلاني.</p><h2>حقوقك</h2><ul><li>الاطلاع والتصحيح</li><li>الحذف</li><li>الاعتراض على التسويق</li></ul><p>الطلبات عبر واتساب: +212 658 905 255 — MEDSHOP، حي ديور الجامع، الرباط، المغرب.</p>"
+        "body": "<p>تجمع MEDSHOP البيانات اللازمة لمعالجة طلباتك: الاسم، الهاتف، عنوان التوصيل، المدينة ومحتوى الطلب.</p><h2>إلى أين تذهب بياناتك</h2><p>تُحفظ الطلبات وطلبات المنتجات والرسائل في قاعدة بيانات على الإنترنت (MantleDB). ويُرسل تنبيه يتضمن اسمك وهاتفك ومدينتك والمنتجات والمبلغ إلى التاجر عبر خدمة الإشعارات ntfy.sh. عدّادات الزيارات عمومية (Abacus). تُستنتج المدينة والبلد التقريبيان للزوار من عنوان IP عبر ipwho.is. وتُحمَّل الخطوط من Google Fonts. هذه الخدمات مستضافة خارج المغرب.</p><h2>بياناتك</h2><p>لا تُباع أبداً. لطلب الاطلاع عليها أو تصحيحها أو حذفها، تواصل معنا عبر واتساب على +212 658 905 255 مع رقم طلبك.</p><h2>التخزين المحلي</h2><p>تُحفظ السلة واللغة والمفضلة والآراء المكتوبة على هذا الجهاز ومعرّف زيارة تقني في متصفحك. إحصائيات الزيارة تسجّل نوع الجهاز والمتصفح والصفحات المُشاهدة ومصدر الزيارة والمدينة/البلد التقريبيين — بدون اسم ولا رقم هاتف.</p><h2>حقوقك</h2><p>وفقاً للقانون المغربي 09-08 المتعلق بحماية المعطيات ذات الطابع الشخصي، لك حق الاطلاع والتصحيح والاعتراض والحذف.</p><p>الطلبات عبر واتساب: +212 658 905 255 — MEDSHOP، حي ديور الجامع، الرباط، المغرب.</p>"
       },
       "terms": {
         "title": "الشروط العامة للبيع",

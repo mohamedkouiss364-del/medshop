@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var TOPIC = 'medshop-rabat-alerts-7f3k9x2q';
+  var TOPIC = 'medshop-rabat-hxwtwr3y536626';
   var ADMIN = 'https://mohamedkouiss364-del.github.io/medshop/admin.html';
 
   function send(title, message, tags, priority) {
@@ -33,15 +33,14 @@
       var lines = [];
       if (o.name) lines.push('👤 ' + o.name);
       if (o.phone) lines.push('📞 ' + o.phone);
-      var where = [o.city, o.address, o.address2].filter(Boolean).join(' — ');
-      if (where) lines.push('📍 ' + where);
+      /* Ville seulement : l'adresse complète reste dans la console admin. */
+      if (o.city) lines.push('📍 ' + o.city);
       if (Array.isArray(o.items) && o.items.length) {
         lines.push('🛍 ' + o.items.map(function (it) {
           var meta = [it.size ? 'مقاس ' + it.size : '', it.color || ''].filter(Boolean).join(' / ');
           return it.qty + '× ' + (it.name || it.id) + (meta ? ' (' + meta + ')' : '');
         }).join('\n   '));
       }
-      if (o.notes) lines.push('📝 ' + o.notes);
       if (o.total) lines.push('💰 ' + Number(o.total).toLocaleString('fr-MA') + ' DH');
       if (o.no) lines.push('#' + o.no);
       return send('🛍 طلب جديد', lines.join('\n') || 'طلب جديد', ['shopping_cart'], 4);
@@ -62,6 +61,15 @@
       var lines = [];
       if (r.name) lines.push('👤 ' + r.name);
       if (r.phone) lines.push('📞 ' + r.phone);
+      if (r.email) lines.push('✉ ' + r.email);
+      if (r.category) {
+        var cat = r.category;
+        try {
+          var c = window.CATS && window.CATS[r.category];
+          if (c && c.label) cat = (typeof c.label === 'string' ? c.label : (c.label.fr || r.category));
+        } catch (e) {}
+        lines.push('📌 ' + cat);
+      }
       if (r.product) lines.push('🛍 ' + r.product);
       if (r.budget) lines.push('💰 ' + r.budget);
       if (r.details) lines.push('📝 ' + r.details);

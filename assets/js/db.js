@@ -1,15 +1,20 @@
 /* =========================================================
    MEDSHOP — stockage cloud léger (MantleDB)
    Commandes + demandes de produit visibles depuis le téléphone.
-   Chaque commande est aussi enregistrée comme document séparé
-   (orders/MS-xxxx) : plus de perte si deux clients commandent
-   en même temps ou si l'écriture du tableau échoue.
+   Tout est écrit dans des documents racine (orders, requests,
+   visitors) : aucun nouveau document par visiteur, donc la limite
+   de 100 entrées du plan gratuit n'est plus atteinte par le suivi
+   des visites.
+   Chaque commande/demande est aussi enregistrée comme document
+   séparé (orders/MS-xxxx) tant que la base garde de la marge :
+   plus de perte si deux clients commandent en même temps.
    ========================================================= */
 (function () {
   'use strict';
 
   var NS = 'medshop-rabat-7f3k9x2q';
   var BASE = 'https://mantledb.sh/v2/' + NS;
+  var DOC_LIMIT = 90; /* limite gratuite = 100 entrées, marge de sécurité */
 
   function read(name) {
     return fetch(BASE + '/' + name + '?t=' + Date.now(), { cache: 'no-store' })
@@ -64,6 +69,19 @@
       });
   }
 
+  /* Nombre d'entrées du namespace (null si indisponible). Mis en cache. */
+  var _entries = null;
+  function entriesCount() {
+    if (_entries !== null) return Promise.resolve(_entries);
+    return fetch('https://mantledb.sh/v2/list/' + NS + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        _entries = (j && Array.isArray(j.entries)) ? j.entries.length : null;
+        return _entries;
+      })
+      .catch(function () { return null; });
+  }
+
   function merge(name, arr, docs) {
     var map = {};
     (arr || []).forEach(function (o) { if (o && o.no) map[o.no] = o; });
@@ -113,14 +131,19 @@
 
   function add(name, item) {
     var path = name + '/' + encodeURIComponent(String(item.no));
-    var pDoc = writeDoc(path, item);
     var pArr = read(name).then(function (items) {
       items = items.filter(function (x) { return !x || x.no !== item.no; });
       items.unshift(item);
       return write(name, items);
     });
+    var pDoc = entriesCount().then(function (n) {
+      /* Base pleine (ou limite inconnue) : on n'essaie pas de créer
+         un document, le tableau racine suffit et reste modifiable. */
+      if (n === null || n >= DOC_LIMIT) return false;
+      return writeDoc(path, item);
+    });
     return Promise.allSettled([pDoc, pArr]).then(function (results) {
-      var ok = results.some(function (r) { return r.status === 'fulfilled'; });
+      var ok = results.some(function (r) { return r.status === 'fulfilled' && r.value !== false; });
       if (!ok) {
         enqueue(name, item);
         throw new Error('SAVE_FAILED');
@@ -140,10 +163,16 @@
       if (!found) throw new Error('NOT_FOUND');
       return write(name, items);
     });
-    var pDoc = readDoc(name + '/' + encodeURIComponent(String(no)))
-      .then(function (doc) { return writeDoc(name + '/' + encodeURIComponent(String(no)), Object.assign({}, doc, patch)); });
+    /* Ne lit le document séparé que s'il existe vraiment (évite un 404). */
+    var pDoc = listDocs(name).then(function (paths) {
+      var path = name + '/' + encodeURIComponent(String(no));
+      if (paths.indexOf(path) === -1) return false;
+      return readDoc(path).then(function (doc) {
+        return writeDoc(path, Object.assign({}, doc, patch));
+      });
+    });
     return Promise.allSettled([pArr, pDoc]).then(function (results) {
-      var ok = results.some(function (r) { return r.status === 'fulfilled'; });
+      var ok = results.some(function (r) { return r.status === 'fulfilled' && r.value !== false; });
       if (!ok) throw new Error('UPDATE_FAILED');
       return true;
     });
@@ -159,34 +188,18 @@
     }, Promise.resolve());
   }
 
-  function listVisitors() {
-    return fetch('https://mantledb.sh/v2/list/' + NS + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : { entries: [] }; })
-      .then(function (j) {
-        return (j.entries || []).filter(function (e) {
-          return e.path && e.path.indexOf('visitors/') === 0;
-        }).map(function (e) { return e.path; });
-      });
-  }
-
+  /* Visiteurs : un seul document « visitors » avec un tableau plafonné
+     (voir track.js). Plus de document par appareil. */
   function getVisitors() {
-    return listVisitors().then(function (paths) {
-      return Promise.all(paths.map(function (p) {
-        return fetch(BASE + '/' + p + '?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .catch(function () { return null; });
-      }));
-    }).then(function (list) {
-      return list.filter(Boolean).sort(function (a, b) { return (b.last || 0) - (a.last || 0); });
-    });
+    return read('visitors').then(function (list) {
+      return (Array.isArray(list) ? list : []).filter(function (v) {
+        return v && v.id;
+      }).sort(function (a, b) { return (b.last || 0) - (a.last || 0); });
+    }).catch(function () { return []; });
   }
 
   function clearVisitors() {
-    return listVisitors().then(function (paths) {
-      return Promise.all(paths.map(function (p) {
-        return fetch(BASE + '/' + p, { method: 'DELETE' }).catch(function () {});
-      }));
-    });
+    return write('visitors', []).catch(function () {});
   }
 
   window.DB = {

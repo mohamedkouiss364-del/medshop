@@ -13,9 +13,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css?v=34">
-<script src="assets/js/i18n.js?v=34"></script>
-<script src="assets/js/stats.js?v=34"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=35">
+<script src="assets/js/i18n.js?v=35"></script>
+<script src="assets/js/stats.js?v=35"></script>
 </head>
 <body data-page="request" data-nav="home">
 
@@ -40,16 +40,17 @@
           <form id="request-form">
             <div class="field two">
               <div><label for="rq-name" data-i18n="request.name">Nom</label><input id="rq-name" name="name" required autocomplete="name"></div>
-              <div><label for="rq-email" data-i18n="request.email">E-mail (optionnel)</label><input id="rq-email" name="email" type="email" autocomplete="email"></div>
+              <div><label for="rq-email" data-i18n="request.email">E-mail</label><input id="rq-email" name="email" type="email" autocomplete="email"></div>
             </div>
             <div class="field two">
-              <div><label for="rq-phone" data-i18n="request.phone">Téléphone (optionnel)</label><input id="rq-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div><label for="rq-phone" data-i18n="request.phone">Téléphone / WhatsApp</label><input id="rq-phone" name="phone" type="tel" autocomplete="tel"></div>
               <div><label for="rq-category" data-i18n="request.category">Catégorie</label><select id="rq-category" name="category"></select></div>
             </div>
+            <p class="muted" style="font-size:.68rem;margin:-.4rem 0 1rem" data-i18n="request.contactHint">Téléphone/WhatsApp ou e-mail : au moins un moyen de vous répondre.</p>
             <div class="field"><label for="rq-product" data-i18n="request.product">Le produit recherché</label><input id="rq-product" name="product" required></div>
             <div class="field"><label for="rq-budget" data-i18n="request.budget">Budget (DH)</label><input id="rq-budget" name="budget" type="number" min="0" step="10"></div>
             <div class="field"><label for="rq-details" data-i18n="request.details">Détails (taille, couleur, marque…)</label><textarea id="rq-details" name="details" rows="6"></textarea></div>
-            <button class="btn btn-solid" data-i18n="request.send">Envoyer ma demande</button>
+            <button type="submit" class="btn btn-solid" data-i18n="request.send">Envoyer ma demande</button>
             <p class="muted" style="font-size:.7rem;margin:1rem 0 0" data-i18n="request.hint"></p>
           </form>
         </div>
@@ -70,11 +71,11 @@
 
 <div id="site-footer"></div>
 
-<script src="assets/js/data.js?v=34"></script>
-<script src="assets/js/db.js?v=34"></script>
-<script src="assets/js/core.js?v=34"></script>
-<script src="assets/js/notify.js?v=34"></script>
-<script src="assets/js/pages.js?v=34"></script>
-<script src="assets/js/track.js?v=34"></script>
+<script src="assets/js/data.js?v=35"></script>
+<script src="assets/js/db.js?v=35"></script>
+<script src="assets/js/core.js?v=35"></script>
+<script src="assets/js/notify.js?v=35"></script>
+<script src="assets/js/pages.js?v=35"></script>
+<script src="assets/js/track.js?v=35"></script>
 </body>
 </html>

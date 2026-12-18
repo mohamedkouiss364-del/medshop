@@ -1103,9 +1103,23 @@
           return '<option value="' + k + '">' + esc(L(window.CATS[k].title)) + '</option>';
         }).join('');
     }
+    f.addEventListener('input', function (e) {
+      if (e.target.name === 'phone' || e.target.name === 'email') e.target.style.borderColor = '';
+    });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = new FormData(f);
+      var rqName = String(data.get('name') || '').trim();
+      var rqProduct = String(data.get('product') || '').trim();
+      var rqEmail = String(data.get('email') || '').trim();
+      var rqPhone = String(data.get('phone') || '').trim();
+      if (!rqName || !rqProduct) { window.toast(T('toast.required')); return; }
+      if (!rqEmail && !rqPhone) {
+        window.toast(T('request.contactNeeded'));
+        var contactEl = f.querySelector('[name="phone"]');
+        if (contactEl) { contactEl.style.borderColor = '#c98b8b'; contactEl.focus(); }
+        return;
+      }
       var req = {
         no: 'RQ-' + Date.now().toString().slice(-6),
         date: new Date().toISOString(),
