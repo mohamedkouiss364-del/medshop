@@ -839,7 +839,6 @@
       S_.cart = [];
       S_.promo = '';
       S_.save();
-      if (window.STATS) window.STATS.hit('orders');
       if (window.MS) window.MS.renderDrawer();
       $$('.count').forEach(function (c) { c.textContent = 0; c.hidden = true; });
       root.innerHTML =
@@ -1063,7 +1062,6 @@
         text: String(d.get('text') || '').trim(),
         date: Date.now()
       });
-      if (window.STATS) window.STATS.hit('reviews');
       window.toast(T('reviews.thanks'));
       after();    });
   }
@@ -1140,7 +1138,6 @@
         try { list = JSON.parse(localStorage.getItem('ms_requests') || '[]'); } catch (err) {}
         list.unshift(req);
         try { localStorage.setItem('ms_requests', JSON.stringify(list)); } catch (err) {}
-        if (window.STATS) window.STATS.hit('requests');
         window.toast(T('request.thanks'));
         f.reset();
         if (sel) sel.selectedIndex = 0;

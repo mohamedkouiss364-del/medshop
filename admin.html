@@ -27,7 +27,7 @@
 <link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-8-plus.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="assets/brand/splash/iphone-se.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="assets/brand/splash/ipad-pro.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="stylesheet" href="assets/css/style.css?v=36">
+<link rel="stylesheet" href="assets/css/style.css?v=37">
 <style>
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 90% at 50% 0%,#0B2345 0%,#071B3A 38%,#050505 100%);overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
@@ -158,8 +158,7 @@
     .addr b{min-width:56px}
   }
 </style>
-<script src="assets/js/stats.js?v=36"></script>
-<script src="assets/js/db.js?v=36"></script>
+<script src="assets/js/db.js?v=37"></script>
 </head>
 <body>
 
@@ -217,29 +216,19 @@
 
     <div class="cards">
       <div class="stat">
-        <div class="lbl"><b>👁</b> <span data-t="visits">الزيارات</span></div>
-        <div class="num" id="s-visits">—</div>
-        <div class="foot" data-t="visitsFoot">زائر فريد تقريبًا (جهاز واحد في اليوم)</div>
-      </div>
-      <div class="stat">
-        <div class="lbl"><b>📄</b> <span data-t="pages">الصفحات</span></div>
-        <div class="num" id="s-pageviews">—</div>
-        <div class="foot" data-t="pagesFoot">كل صفحة تم فتحها</div>
-      </div>
-      <div class="stat">
         <div class="lbl"><b>🛍</b> <span data-t="ordersLabel">الطلبات</span></div>
         <div class="num" id="s-orders">—</div>
-        <div class="foot" data-t="ordersFoot">طلبات مكتملة</div>
+        <div class="foot" data-t="ordersFoot">إجمالي الطلبات المحفوظة</div>
       </div>
       <div class="stat">
-        <div class="lbl"><b>✉</b> <span data-t="requestsLabel">الطلبات الخاصة</span></div>
+        <div class="lbl"><b>✉</b> <span data-t="requestsLabel">الطلبات والرسائل</span></div>
         <div class="num" id="s-requests">—</div>
-        <div class="foot" data-t="requestsFoot">طلبات منتج مرسلة</div>
+        <div class="foot" data-t="requestsFoot">طلبات المنتجات والرسائل المحفوظة</div>
       </div>
       <div class="stat">
-        <div class="lbl"><b>★</b> <span data-t="reviewsLabel">الآراء</span></div>
-        <div class="num" id="s-reviews">—</div>
-        <div class="foot" data-t="reviewsFoot">تقييمات منشورة</div>
+        <div class="lbl"><b>👁</b> <span data-t="visitorsLabel">الأجهزة الزائرة</span></div>
+        <div class="num" id="s-visitors">—</div>
+        <div class="foot" data-t="visitorsFoot">آخر 80 جهازًا مسجلًا</div>
       </div>
     </div>
 
@@ -249,7 +238,7 @@
     </div>
     <div class="cards today">
       <div class="stat">
-        <div class="lbl" data-t="todayVisits">زيارات اليوم</div>
+        <div class="lbl" data-t="todayVisits">الأجهزة اليوم</div>
         <div class="num" id="t-visits">—</div>
       </div>
       <div class="stat">
@@ -257,7 +246,7 @@
         <div class="num" id="t-orders">—</div>
       </div>
       <div class="stat">
-        <div class="lbl" data-t="todayRequests">طلبات خاصة اليوم</div>
+        <div class="lbl" data-t="todayRequests">طلبات المنتجات اليوم</div>
         <div class="num" id="t-requests">—</div>
       </div>
     </div>
@@ -372,12 +361,10 @@
       pinPh: '••••', pinAria: 'رمز الدخول', enter: 'دخول', pinErr: 'رمز غير صحيح.', pinLocked: 'محاولات كثيرة. عاود بعد {s} ثانية.',
       install: 'تثبيت التطبيق', refresh: 'تحديث', store: 'الموقع',
       newOrder: 'وصل طلب جديد', newRequest: 'وصل طلب منتج جديد', see: 'شوف الطلب',
-      visits: 'الزيارات', visitsFoot: 'زائر فريد تقريبًا (جهاز واحد في اليوم)',
-      pages: 'الصفحات', pagesFoot: 'كل صفحة تم فتحها',
-      ordersLabel: 'الطلبات', ordersFoot: 'طلبات مكتملة',
-      requestsLabel: 'الطلبات الخاصة', requestsFoot: 'طلبات منتج مرسلة',
-      reviewsLabel: 'الآراء', reviewsFoot: 'تقييمات منشورة',
-      today: 'اليوم', todayVisits: 'زيارات اليوم', todayOrders: 'طلبات اليوم', todayRequests: 'طلبات خاصة اليوم',
+      ordersLabel: 'الطلبات', ordersFoot: 'إجمالي الطلبات المحفوظة',
+      requestsLabel: 'الطلبات والرسائل', requestsFoot: 'طلبات المنتجات والرسائل المحفوظة',
+      visitorsLabel: 'الأجهزة الزائرة', visitorsFoot: 'آخر 80 جهازًا مسجلًا',
+      today: 'اليوم', todayVisits: 'الأجهزة اليوم', todayOrders: 'طلبات اليوم', todayRequests: 'طلبات المنتجات اليوم',
       refreshNow: 'تحديث الآن', loading: 'جارٍ التحميل…',
       ordersTitle: 'الطلبات', ordersSub: 'الاسم، المدينة، العنوان، الهاتف، المنتجات والمجموع.', exportCsv: 'تصدير CSV',
       requestsTitle: 'الطلبات والرسائل', requestsSub: 'طلبات المنتجات ورسائل صفحة الاتصال.',
@@ -429,12 +416,10 @@
       pinPh: '••••', pinAria: 'Code d’accès', enter: 'Entrer', pinErr: 'Code incorrect.', pinLocked: 'Trop de tentatives. Réessayez dans {s} s.',
       install: 'Installer l’app', refresh: 'Actualiser', store: 'Boutique',
       newOrder: 'Nouvelle commande', newRequest: 'Nouvelle demande', see: 'Voir',
-      visits: 'Visites', visitsFoot: 'Visiteurs uniques (un appareil par jour)',
-      pages: 'Pages vues', pagesFoot: 'Chaque page ouverte',
-      ordersLabel: 'Commandes', ordersFoot: 'Commandes enregistrées',
-      requestsLabel: 'Demandes', requestsFoot: 'Demandes de produit',
-      reviewsLabel: 'Avis', reviewsFoot: 'Avis publiés',
-      today: 'Aujourd’hui', todayVisits: 'Visites', todayOrders: 'Commandes', todayRequests: 'Demandes',
+      ordersLabel: 'Commandes', ordersFoot: 'Total des commandes enregistrées',
+      requestsLabel: 'Demandes & messages', requestsFoot: 'Demandes produit et messages enregistrés',
+      visitorsLabel: 'Appareils visiteurs', visitorsFoot: '80 derniers appareils enregistrés',
+      today: 'Aujourd’hui', todayVisits: 'Appareils aujourd’hui', todayOrders: 'Commandes', todayRequests: 'Demandes du jour',
       refreshNow: 'Actualiser', loading: 'Chargement…',
       ordersTitle: 'Commandes', ordersSub: 'Nom, ville, adresse, téléphone, articles et total.', exportCsv: 'Exporter CSV',
       requestsTitle: 'Demandes & messages', requestsSub: 'Demandes de produit et messages du formulaire de contact.',
@@ -486,12 +471,10 @@
       pinPh: '••••', pinAria: 'Access code', enter: 'Enter', pinErr: 'Wrong code.', pinLocked: 'Too many attempts. Try again in {s} s.',
       install: 'Install app', refresh: 'Refresh', store: 'Store',
       newOrder: 'New order', newRequest: 'New request', see: 'View',
-      visits: 'Visits', visitsFoot: 'Unique visitors (one device per day)',
-      pages: 'Page views', pagesFoot: 'Every page opened',
-      ordersLabel: 'Orders', ordersFoot: 'Orders recorded',
-      requestsLabel: 'Requests', requestsFoot: 'Product requests',
-      reviewsLabel: 'Reviews', reviewsFoot: 'Published reviews',
-      today: 'Today', todayVisits: 'Visits', todayOrders: 'Orders', todayRequests: 'Requests',
+      ordersLabel: 'Orders', ordersFoot: 'All orders recorded',
+      requestsLabel: 'Requests & messages', requestsFoot: 'Product requests and messages recorded',
+      visitorsLabel: 'Visitor devices', visitorsFoot: 'Last 80 devices recorded',
+      today: 'Today', todayVisits: 'Devices today', todayOrders: 'Orders', todayRequests: 'Requests today',
       refreshNow: 'Refresh', loading: 'Loading…',
       ordersTitle: 'Orders', ordersSub: 'Name, city, address, phone, items and total.', exportCsv: 'Export CSV',
       requestsTitle: 'Requests & messages', requestsSub: 'Product requests and contact-form messages.',
@@ -790,31 +773,20 @@
       return !isNaN(d) && d.getFullYear() === now.getFullYear() &&
         d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
     }
+    setText('t-visits', visitors.filter(function (v) { return isToday(v.last); }).length);
     setText('t-orders', orders.filter(function (o) { return isToday(o.date); }).length);
     setText('t-requests', requests.filter(function (r) { return isToday(r.date); }).length);
+    setText('s-orders', orders.length);
+    setText('s-requests', requests.length);
+    setText('s-visitors', visitors.length);
   }
 
   function loadStats() {
-    if (!window.STATS) { statusEl.textContent = '—'; return; }
-    var api = window.STATS;
-    Promise.all([
-      api.get('visits'), api.get('pageviews'), api.get('orders'), api.get('requests'), api.get('reviews'),
-      api.getToday('visits')
-    ]).then(function (v) {
-      setText('s-visits', v[0]);
-      setText('s-pageviews', v[1]);
-      setText('s-orders', v[2]);
-      setText('s-requests', v[3]);
-      setText('s-reviews', v[4]);
-      setText('t-visits', v[5]);
-      updateTodayCounts();
-      var failed = v.some(function (x) { return x === null; });
-      var now = new Date();
-      var hh = String(now.getHours()).padStart(2, '0');
-      var mm = String(now.getMinutes()).padStart(2, '0');
-      statusEl.innerHTML = (failed ? esc(t('partial')) : '') +
-        esc(t('updated', { time: hh + ':' + mm }));
-    });
+    updateTodayCounts();
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    statusEl.innerHTML = esc(t('updated', { time: hh + ':' + mm }));
   }
 
   function sortLists() {

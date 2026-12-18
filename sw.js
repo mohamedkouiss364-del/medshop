@@ -1,7 +1,7 @@
 /* MEDSHOP — service worker (PWA store + admin) */
 'use strict';
 
-var CACHE = 'medshop-app-v36';
+var CACHE = 'medshop-app-v37';
 var CORE = [
   './',
   './index.html',
@@ -78,15 +78,14 @@ var CORE = [
   './app.html',
   './manifest.webmanifest',
   './manifest-admin.webmanifest',
-  './assets/css/style.css?v=36',
-  './assets/js/i18n.js?v=36',
-  './assets/js/stats.js?v=36',
-  './assets/js/data.js?v=36',
-  './assets/js/cities.js?v=36',
-  './assets/js/db.js?v=36',
-  './assets/js/core.js?v=36',
-  './assets/js/pages.js?v=36',
-  './assets/js/track.js?v=36',
+  './assets/css/style.css?v=37',
+  './assets/js/i18n.js?v=37',
+  './assets/js/data.js?v=37',
+  './assets/js/cities.js?v=37',
+  './assets/js/db.js?v=37',
+  './assets/js/core.js?v=37',
+  './assets/js/pages.js?v=37',
+  './assets/js/track.js?v=37',
   './assets/brand/mark.svg',
   './assets/brand/favicon.svg',
   './assets/brand/logo-white.svg',

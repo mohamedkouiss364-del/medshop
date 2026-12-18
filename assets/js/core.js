@@ -1019,20 +1019,6 @@
     if (isIOS) setTimeout(show, 1200);
   }
 
-  /* ---------------- public counters (visits + page views) ---------------- */
-  if (window.STATS) {
-    try {
-      var day = window.STATS.dayKey();
-      if (localStorage.getItem('ms_visit_day') !== day) {
-        localStorage.setItem('ms_visit_day', day);
-        window.STATS.hit('visits');
-      }
-    } catch (e) {
-      window.STATS.hit('visits');
-    }
-    window.STATS.hit('pageviews');
-  }
-
   window.MS = {
     S: S, money: money, byId: byId, toast: toast, openDrawer: openDrawer, closeAll: closeAll,
     renderDrawer: renderDrawer, cartCount: cartCount, cartTotal: cartTotal, addToCart: addToCart,
